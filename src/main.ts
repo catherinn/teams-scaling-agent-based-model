@@ -1,6 +1,7 @@
 import { DEFAULTS, insights, runMany, withoutLayoff, type Params, type Summary } from "./model";
 import { drawChart } from "./chart";
 import { setupFeedback } from "./feedback";
+import { SCENARIOS, applyScenario } from "./scenarios";
 
 type Key = keyof Params;
 
@@ -18,7 +19,7 @@ interface Control {
 const pct = (v: number) => `${v}%`;
 const months = (v: number) => (v === 0 ? "none" : `month ${v}`);
 
-const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "established" | "backfill"; label: string; toggle: true; help?: string })[] }[] = [
+const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "established" | "backfill" | "stopHiringAtLayoff"; label: string; toggle: true; help?: string })[] }[] = [
   {
     title: "Your organisation",
     controls: [
@@ -41,6 +42,7 @@ const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "
     controls: [
       { key: "layoffMonth", label: "Layoff in", min: 0, max: 96, step: 1, format: months },
       { key: "layoffPercent", label: "People laid off", min: 0, max: 80, step: 5, format: pct },
+      { key: "stopHiringAtLayoff", label: "Stop growth hiring after the layoff", toggle: true, help: "People who leave are still replaced." },
     ],
   },
   {
@@ -49,8 +51,9 @@ const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "
     controls: [
       { key: "splitAt", label: "Split teams at size", min: 6, max: 20, step: 1 },
       { key: "minTeamSize", label: "Merge teams below size", min: 2, max: 5, step: 1 },
-      { key: "pairCost", label: "Cost per communication pair", min: 0, max: 0.05, step: 0.001, format: (v) => `${(v * 100).toFixed(1)}%`, help: "Efficiency lost per pair of people in a team." },
-      { key: "crossTeamCost", label: "Overhead per extra team", min: 0, max: 0.03, step: 0.001, format: (v) => `${(v * 100).toFixed(1)}%` },
+      { key: "freeTeamSize", label: "Team size without extra overhead", min: 2, max: 10, step: 1, help: "Up to this size, a team communicates without losing efficiency." },
+      { key: "pairCost", label: "Cost per extra communication pair", min: 0, max: 0.05, step: 0.001, format: (v) => `${(v * 100).toFixed(1)}%`, help: "Efficiency lost for each pair of people beyond that size." },
+      { key: "crossTeamCost", label: "Overhead when teams double", min: 0, max: 0.2, step: 0.01, format: (v) => `${Math.round(v * 100)}%`, help: "Coordination overhead each time the number of teams doubles." },
       { key: "disruption", label: "Team setback per joiner/leaver", min: 0, max: 0.25, step: 0.01, format: (v) => `${Math.round(v * 100)}%` },
       { key: "reorgPenalty", label: "Team setback per split/merge", min: 0, max: 0.4, step: 0.01, format: (v) => `${Math.round(v * 100)}%` },
       { key: "monthsToPerform", label: "Months for a new team to perform", min: 2, max: 24, step: 1 },
@@ -67,15 +70,6 @@ const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "
       { key: "runs", label: "Simulated runs", min: 10, max: 200, step: 10 },
     ],
   },
-];
-
-const PRESETS: { name: string; p: Partial<Params> }[] = [
-  { name: "Startup, steady growth", p: { startHeadcount: 5, established: false, hiresPerYear: 12, seniorShare: 50, attritionPerYear: 0, layoffMonth: 0, layoffPercent: 0, months: 48 } },
-  { name: "Hypergrowth", p: { startHeadcount: 20, established: true, hiresPerYear: 80, seniorShare: 40, attritionPerYear: 12, layoffMonth: 0, layoffPercent: 0, months: 48 } },
-  { name: "Hire fast, then cut", p: { startHeadcount: 20, established: true, hiresPerYear: 80, seniorShare: 40, attritionPerYear: 12, layoffMonth: 24, layoffPercent: 25, months: 48 } },
-  { name: "20% layoff", p: { startHeadcount: 100, established: true, hiresPerYear: 10, seniorShare: 50, attritionPerYear: 10, layoffMonth: 6, layoffPercent: 20, months: 36 } },
-  { name: "Hiring freeze", p: { startHeadcount: 100, established: true, backfill: false, hiresPerYear: 0, seniorShare: 50, attritionPerYear: 10, layoffMonth: 0, layoffPercent: 0, months: 36 } },
-  { name: "Juniors only", p: { startHeadcount: 5, established: false, hiresPerYear: 20, seniorShare: 0, attritionPerYear: 0, layoffMonth: 0, layoffPercent: 0, months: 48 } },
 ];
 
 // ---------- state & URL ----------
@@ -167,14 +161,14 @@ function syncControls() {
 
 function buildPresets() {
   const root = $("presets");
-  for (const pr of PRESETS) {
+  for (const sc of SCENARIOS) {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = pr.name;
+    b.textContent = sc.name;
+    b.title = sc.description;
     b.addEventListener("click", () => {
-      Object.assign(params, DEFAULTS, pr.p);
+      Object.assign(params, applyScenario(params, sc));
       update(true);
-setupFeedback();
     });
     root.appendChild(b);
   }
@@ -284,7 +278,6 @@ $("share").addEventListener("click", async () => {
 $("reset").addEventListener("click", () => {
   Object.assign(params, DEFAULTS);
   update(true);
-setupFeedback();
 });
 update(true);
 setupFeedback();

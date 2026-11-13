@@ -62,13 +62,13 @@ Cohesion multiplies the team's output directly, so a forming team delivers about
 
 ## 3. Bigger isn't automatically better
 
-**Inside a team:** the number of communication paths between n people is n(n−1)/2 (Brooks, 1975). Each path costs a little efficiency:
+**Inside a team:** the number of communication paths between n people is n(n−1)/2 (Brooks, 1975). Up to **6 people**, a team communicates without extra cost. Beyond that, each additional path costs a little efficiency:
 
 ```
-team-size efficiency = 1 / (1 + 0.015 × n(n−1)/2)
+team-size efficiency = 1 / (1 + 0.012 × (n(n−1)/2 − 15))      for n > 6
 ```
 
-With this default, a team's total output peaks at around 10 to 12 people. Beyond that, adding people makes the team slower (diminishing marginal returns, Ricardo, 1817).
+With this default, a team's total output peaks at around 12 people. Beyond that, adding people makes the team slower (diminishing marginal returns, Ricardo, 1817).
 
 **Team structure:**
 
@@ -76,13 +76,15 @@ With this default, a team's total output peaks at around 10 to 12 people. Beyond
 - A team that shrinks below **3 people** is dissolved and its members join the smallest other teams.
 - New hires join a random existing team.
 
-**Between teams:** each additional team adds coordination overhead:
+**Between teams:** coordination overhead grows each time the number of teams doubles:
 
 ```
-coordination efficiency = 1 / (1 + 0.005 × (number of teams − 1))
+coordination efficiency = 1 / (1 + 0.05 × log2(number of teams))
 ```
 
-The overhead your organisation already has today is part of the 100% baseline. Only changes to it count.
+Doubling the number of teams costs roughly 4% of output per person.
+
+The overhead your organisation already has today is part of the 100% baseline. Only changes to it count, and shrinking never makes the organisation more efficient than it is today.
 
 ## 4. Every exit has a hidden price
 

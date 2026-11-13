@@ -27,8 +27,9 @@ export interface Params {
   seniorShare: number; // 0..100, % of new hires who are senior
   splitAt: number; // a team reaching this size splits in two
   minTeamSize: number; // smaller teams are merged into others
-  pairCost: number; // efficiency cost per communication pair inside a team
-  crossTeamCost: number; // organisation overhead per additional team
+  freeTeamSize: number; // team size up to which communication costs nothing extra
+  pairCost: number; // efficiency cost per communication pair beyond the free team size
+  crossTeamCost: number; // organisation overhead each time the number of teams doubles
   disruption: number; // cohesion lost per person joining or leaving a team
   reorgPenalty: number; // cohesion lost by a team that is split or merged
   monthsToPerform: number; // months for a new team to reach "performing"
@@ -42,6 +43,7 @@ export interface Params {
   turnoverMoraleCost: number; // output lost per point of yearly turnover above the healthy level (0.5 = 10 points -> 5%)
   layoffMonth: number; // 0 = no layoff
   layoffPercent: number; // 0..100
+  stopHiringAtLayoff: boolean; // no growth hiring from the layoff on (leavers are still replaced)
   survivorAttritionBoost: number; // extra attrition, % per year, for 12 months after a layoff
   moraleDrop: number; // 0..100 % output lost by survivors right after a layoff, recovering over 12 months
   knowledgeLoss: number; // 0..1 share of a leaver's capability their teammates must rebuild
@@ -58,8 +60,9 @@ export const DEFAULTS: Params = {
   seniorShare: 50,
   splitAt: 10,
   minTeamSize: 3,
-  pairCost: 0.015,
-  crossTeamCost: 0.005,
+  freeTeamSize: 6,
+  pairCost: 0.012,
+  crossTeamCost: 0.05,
   disruption: 0.08,
   reorgPenalty: 0.15,
   monthsToPerform: 10,
@@ -73,6 +76,7 @@ export const DEFAULTS: Params = {
   turnoverMoraleCost: 0.5,
   layoffMonth: 0,
   layoffPercent: 0,
+  stopHiringAtLayoff: true,
   survivorAttritionBoost: 15,
   moraleDrop: 15,
   knowledgeLoss: 0.5,
@@ -129,13 +133,14 @@ export function stageOf(cohesion: number): Stage {
 }
 
 /** Share of a team's raw capacity left after communication overhead. */
-export function teamEfficiency(size: number, pairCost: number): number {
-  return 1 / (1 + (pairCost * size * (size - 1)) / 2);
+export function teamEfficiency(size: number, pairCost: number, freeTeamSize = 6): number {
+  const pairs = (n: number) => (n * (n - 1)) / 2;
+  return 1 / (1 + pairCost * Math.max(0, pairs(size) - pairs(freeTeamSize)));
 }
 
 /** Share of the organisation's output left after coordination between teams. */
 export function orgEfficiency(teams: number, crossTeamCost: number): number {
-  return 1 / (1 + crossTeamCost * Math.max(0, teams - 1));
+  return 1 / (1 + crossTeamCost * Math.log2(Math.max(1, teams)));
 }
 
 export function mulberry32(seed: number): () => number {
@@ -173,14 +178,16 @@ export function simulate(p: Params, seed = p.seed): RunResult {
     for (let i = 0; i < start; i++) teams[i % nTeams].members.push(newPerson(isSenior(), p.established));
   }
 
-  // Reference: per-person output of today's organisation once ramped up and performing.
-  // Structural overhead that already exists today (team sizes, number of teams) is part
-  // of the baseline, not a cost of change.
-  const reference = (() => {
+  // Reference: today's organisation once ramped up and performing. Structural overhead
+  // that already exists today (team sizes, number of teams) is part of the baseline, not a
+  // cost of change. Shrinking never makes the organisation more efficient than today.
+  const teamEff = (size: number) => teamEfficiency(size, p.pairCost, p.freeTeamSize);
+  const refTeam = (() => {
     const n = teams.reduce((s, t) => s + t.members.length, 0);
-    const raw = teams.reduce((s, t) => s + t.members.length * teamEfficiency(t.members.length, p.pairCost), 0);
-    return (raw * orgEfficiency(teams.length, p.crossTeamCost)) / n;
+    return teams.reduce((s, t) => s + t.members.length * teamEff(t.members.length), 0) / n;
   })();
+  const refOrg = orgEfficiency(teams.length, p.crossTeamCost);
+  const structure = (size: number) => Math.min(1, teamEff(size) / refTeam);
 
   const hurt = (t: Team, amount: number) => {
     t.cohesion = Math.max(COHESION_MIN, t.cohesion - amount);
@@ -252,12 +259,12 @@ export function simulate(p: Params, seed = p.seed): RunResult {
     const snap: TeamSnapshot[] = [];
     for (const t of teams) {
       const skill = t.members.reduce((s, m) => s + m.skill, 0);
-      const out = skill * t.cohesion * teamEfficiency(t.members.length, p.pairCost);
+      const out = skill * t.cohesion * structure(t.members.length);
       raw += out;
-      snap.push({ id: t.id, size: t.members.length, stage: stageOf(t.cohesion), output: out / reference });
+      snap.push({ id: t.id, size: t.members.length, stage: stageOf(t.cohesion), output: out });
     }
     const cost = teams.reduce((s, t) => s + t.members.reduce((c, m) => c + (m.senior ? p.seniorCost : 1), 0), 0);
-    months.push({ month, headcount: headcount(), output: (raw * orgEfficiency(teams.length, p.crossTeamCost) * morale(month)) / reference, teams: teams.length, cost });
+    months.push({ month, headcount: headcount(), output: raw * Math.min(1, orgEfficiency(teams.length, p.crossTeamCost) / refOrg) * morale(month), teams: teams.length, cost });
     snapshots.push(snap);
   };
 
@@ -316,7 +323,8 @@ export function simulate(p: Params, seed = p.seed): RunResult {
     headPerMonth.push(headBefore);
 
     // 4. Hiring, spread evenly over the year (fraction carried to next month).
-    hireCarry += p.hiresPerYear / 12;
+    const frozen = p.stopHiringAtLayoff && layoffAt > 0;
+    if (!frozen) hireCarry += p.hiresPerYear / 12;
     let hires = Math.floor(hireCarry + 1e-9);
     hireCarry -= hires;
     // Replacements whose vacancy is filled this month.

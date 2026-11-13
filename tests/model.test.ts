@@ -10,7 +10,7 @@ describe("model", () => {
   });
 
   it("team output peaks around 10-12 people", () => {
-    const out = (n: number) => n * teamEfficiency(n, DEFAULTS.pairCost);
+    const out = (n: number) => n * teamEfficiency(n, DEFAULTS.pairCost, DEFAULTS.freeTeamSize);
     let best = 1;
     for (let n = 1; n <= 30; n++) if (out(n) > out(best)) best = n;
     expect(best).toBeGreaterThanOrEqual(10);
@@ -93,6 +93,12 @@ describe("model", () => {
     for (const b of runMany(p).bands) {
       expect(b.headcount).toBe(DEFAULTS.startHeadcount);
       expect(b.median).toBeCloseTo(DEFAULTS.startHeadcount, 6);
+    }
+  });
+
+  it("real output never exceeds headcount", () => {
+    for (const o of [{}, { established: true, startHeadcount: 100, attritionPerYear: 30, backfill: false }, { established: true, startHeadcount: 40, layoffMonth: 6, layoffPercent: 50 }]) {
+      for (const r of simulate(P({ months: 48, ...o }), 4).months) expect(r.output).toBeLessThanOrEqual(r.headcount + 1e-9);
     }
   });
 });
