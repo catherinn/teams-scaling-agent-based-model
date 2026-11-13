@@ -53,10 +53,15 @@
                 <span id="legend-base" hidden><i class="sw sw-base"></i>Without the layoff</span>
               </div>
             </div>
-            <div id="chart" class="chart"></div>
+            <div class="chart-wrap">
+              <div id="chart" class="chart"></div>
+              <div id="chart-empty" class="chart-empty" hidden>
+                <p><b>What happens when your team changes?</b><br>Pick a scenario above, or move a slider on the left.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="panel">
+          <div class="panel" id="team-panel">
             <div class="panel-head">
               <h2>Teams in month <span id="team-month"></span> <span class="info" tabindex="0" role="button" aria-label="About the team view">i<span class="info-pop" role="tooltip">Each box is a team, each dot a person, from one typical run. The colour shows how well the team works together: it improves over time and drops when people join or leave, or when teams are split or merged. Drag the slider to go back in time.</span></span></h2>
               <div class="legend">
@@ -119,52 +124,34 @@
 
       <section class="research">
         <h2>The research behind it</h2>
-        <p class="sub">The tool turns well-known findings about teams into a simulation. The first three are built directly into the original model; the others support its assumptions.</p>
-        <ol class="research-list">
-          <li>
-            <h3>Teams go through stages</h3>
-            <p>A group needs time to become a team: first getting to know each other, then friction, then agreeing on how to work, and only then performing.</p>
-            <p class="where"><span>In the tool:</span> Team colours and the time it takes a new team to reach full output.</p>
-            <p class="cite">Tuckman, B. W. (1965). Developmental sequence in small groups. <em>Psychological Bulletin</em>.</p>
-          </li>
-          <li>
-            <h3>Adding people can slow you down</h3>
-            <p>Every new person adds conversations and needs onboarding. Adding people to a late software project makes it later.</p>
-            <p class="where"><span>In the tool:</span> Ramp-up, mentoring load, and the cost of bigger teams.</p>
-            <p class="cite">Brooks, F. P. (1975). <em>The Mythical Man-Month</em>.</p>
-          </li>
-          <li>
-            <h3>More input, less extra output</h3>
-            <p>Beyond a certain point, each additional person adds less than the one before.</p>
-            <p class="where"><span>In the tool:</span> Teams get slower past about ten people.</p>
-            <p class="cite">Ricardo, D. (1817). <em>On the Principles of Political Economy and Taxation</em>.</p>
-          </li>
-          <li>
-            <h3>Small, stable teams work best</h3>
-            <p>Effective teams are kept small and stay together long enough to learn how to work as one.</p>
-            <p class="where"><span>In the tool:</span> Teams split when they grow too big; changes knock teams back.</p>
-            <p class="cite">Hackman, J. R. (2002). <em>Leading Teams</em>.</p>
-          </li>
-          <li>
-            <h3>Familiar teams perform better</h3>
-            <p>Teams whose members have worked together before deliver better results, independent of individual experience.</p>
-            <p class="where"><span>In the tool:</span> Team cohesion that grows with time together.</p>
-            <p class="cite">Huckman, R. S., Staats, B. R. &amp; Upton, D. M. (2009). Team familiarity, role experience, and performance. <em>Management Science</em>.</p>
-          </li>
-          <li>
-            <h3>Turnover hurts performance</h3>
-            <p>When people leave, work quality and productivity drop, beyond the empty seat itself.</p>
-            <p class="where"><span>In the tool:</span> Knowledge loss, vacancies, and the atmosphere cost of high turnover.</p>
-            <p class="cite">Ton, Z. &amp; Huckman, R. S. (2008). Managing the impact of employee turnover on performance. <em>Organization Science</em>; Hausknecht, J. P. &amp; Trevor, C. O. (2011). Collective turnover. <em>Journal of Management</em>.</p>
-          </li>
-          <li>
-            <h3>Layoffs affect those who stay</h3>
-            <p>People who survive a layoff often lose motivation and commitment, and more of them leave.</p>
-            <p class="where"><span>In the tool:</span> Morale drop and extra departures after a layoff.</p>
-            <p class="cite">Brockner, J. (1988). The effects of work layoffs on survivors. <em>Research in Organizational Behavior</em>.</p>
-          </li>
-        </ol>
-        <p class="caveat">The numbers in the tool are plausible estimates, not values measured in these studies. Real data to calibrate them is very welcome.</p>
+        <p class="sub">Built on decades of research into how teams work.</p>
+        <div class="grid">
+          <div class="point">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div>
+            <h3>Teams take time to gel</h3>
+            <p>New teams move through predictable stages before they perform. Teams that have worked together deliver measurably better results.</p>
+            <p class="cite">Tuckman (1965); Huckman, Staats &amp; Upton (2009)</p>
+          </div>
+          <div class="point">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M19 8v6"/><path d="M16 11h6"/></svg></div>
+            <h3>Headcount isn't capacity</h3>
+            <p>Every new person adds communication lines and onboarding. Past a point, adding people slows a team down.</p>
+            <p class="cite">Brooks (1975); Ricardo (1817)</p>
+          </div>
+          <div class="point">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></div>
+            <h3>Turnover drains performance</h3>
+            <p>When people leave, quality and productivity drop, well beyond the empty seat.</p>
+            <p class="cite">Ton &amp; Huckman (2008); Hausknecht &amp; Trevor (2011)</p>
+          </div>
+          <div class="point">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11h6"/></svg></div>
+            <h3>Layoffs hit those who stay</h3>
+            <p>Survivors lose motivation and commitment, and more of them leave in the months that follow.</p>
+            <p class="cite">Brockner (1988)</p>
+          </div>
+        </div>
+        <p class="more-links"><a href="https://github.com/catherinn/teams-scaling-agent-based-model/blob/main/docs/how-the-model-works.md#where-it-comes-from" target="_blank" rel="noopener">Full references →</a></p>
       </section>
 
       <section class="feedback" id="feedback" hidden>
