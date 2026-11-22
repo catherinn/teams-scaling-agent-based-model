@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Scaling: choose a visual world</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f2f2f0; color: #1b1b1b; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lede { margin: 0 0 22px; color: #555; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  @media (max-width: 820px) { .card.lead { display: flex; } }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #8a1c1c; }
+  .body { padding: 14px 16px 16px; }
+  .body h2 { margin: 2px 0 2px; font-size: 19px; }
+  .lineage { font-size: 13px; color: #666; margin: 0 0 8px; }
+  .thesis { margin: 0 0 10px; font-weight: 600; }
+  .chips { display: flex; gap: 6px; margin: 0 0 10px; }
+  .chips i { width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgba(0,0,0,.15); }
+  .meta { margin: 0 0 6px; font-size: 14px; color: #333; }
+  .meta b { color: #111; }
+  ul.raises { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  ul.raises li { margin: 2px 0; }
+  .declined { margin-top: 22px; }
+  .declined h3 { font-size: 15px; margin: 0 0 8px; color: #555; }
+  .declined ul { margin: 0; padding-left: 18px; color: #444; font-size: 14px; }
+  .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid #e3e3e3; }
+  .card.lead .shot { border-bottom: 0; border-right: 1px solid #e3e3e3; aspect-ratio: auto; min-height: 360px; }
+
+  /* ---------- 1. Time Card ---------- */
+  .tc { background: #d9e6cf; color: #1d2a24; height: 100%; padding: 16px; font-family: "Courier New", ui-monospace, monospace; box-sizing: border-box; }
+  .tc .bar { display: flex; justify-content: space-between; align-items: center; font: 700 15px system-ui, sans-serif; letter-spacing: .02em; border-bottom: 2px solid #1d2a24; padding-bottom: 6px; }
+  .tc .bar span { font: 600 12px system-ui, sans-serif; border: 1.5px solid #1d2a24; padding: 2px 8px; border-radius: 3px; }
+  .tc .row { display: grid; grid-template-columns: 30% 1fr; gap: 12px; margin-top: 12px; }
+  .tc .form { background: #f7f5ee; border: 1px solid #1d2a24; padding: 8px; font: 12px system-ui, sans-serif; }
+  .tc .form div { border-bottom: 1px dashed #9aa79a; padding: 4px 0; display: flex; justify-content: space-between; }
+  .tc .card2 { background: #f7f5ee; border: 1px solid #1d2a24; }
+  .tc .head { font: 700 12px system-ui, sans-serif; padding: 6px 8px; border-bottom: 1px solid #1d2a24; letter-spacing: .05em; }
+  .tc table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tc td, .tc th { border-right: 1px solid #b9c4b5; border-bottom: 1px solid #b9c4b5; padding: 3px 6px; text-align: right; }
+  .tc th { font: 600 11px system-ui, sans-serif; text-align: right; }
+  .tc td.red { color: #c8202f; font-weight: 700; }
+  .tc .stamp { display: inline-block; color: #c8202f; border: 2px solid #c8202f; padding: 1px 6px; transform: rotate(-4deg); font-weight: 700; font-size: 13px; margin: 6px 8px; }
+  .tc .line { height: 2px; background: #1d2a24; margin: 4px 8px; }
+  .tc .line.red { background: repeating-linear-gradient(90deg, #c8202f 0 6px, transparent 6px 9px); }
+
+  /* ---------- 2. Isotype ---------- */
+  .iso { background: #fff; color: #222; height: 100%; padding: 16px 18px; box-sizing: border-box; font-family: "Gill Sans", "Futura", system-ui, sans-serif; }
+  .iso .t { font-size: 18px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .iso .h { font-size: 14px; margin: 6px 0 12px; max-width: 46ch; }
+  .iso .lab { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #1f3b73; margin: 8px 0 3px; }
+  .iso .figs { display: flex; gap: 5px; flex-wrap: wrap; }
+  .iso svg { width: 18px; height: 34px; }
+  .iso .note { font-size: 11px; color: #666; margin-top: 10px; }
+
+  /* ---------- 3. Guide map ---------- */
+  .map { background: #F5F1E4; color: #2C2E2A; height: 100%; position: relative; box-sizing: border-box; padding: 14px 16px; font-family: system-ui, sans-serif; }
+  .map .t { font-size: 22px; font-weight: 800; letter-spacing: -.04em; line-height: .95; }
+  .map .caps { display: flex; gap: 6px; margin: 10px 0; flex-wrap: wrap; }
+  .map .caps span { background: #F5E211; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+  .map .caps span.c { background: #FF705D; }
+  .map .num { font-size: 13px; max-width: 40%; }
+  .map svg.isl { position: absolute; right: -20px; bottom: -20px; width: 72%; }
+
+  /* ---------- 4. Gate board ---------- */
+  .gb { background: #e7e9ec; height: 100%; padding: 14px; box-sizing: border-box; font-family: system-ui, sans-serif; color: #14181f; }
+  .gb .pass { background: #fff; border-radius: 10px; display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .gb .seg { padding: 8px 10px; border-right: 2px dashed #c9cdd3; }
+  .gb .seg:last-child { border-right: 0; }
+  .gb .seg small { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #5b6270; }
+  .gb .seg b { font-size: 24px; font-variant-numeric: tabular-nums; }
+  .gb .board { background: #14181f; color: #fff; border-radius: 8px; margin-top: 10px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .gb .board div { display: grid; grid-template-columns: 1fr 60px 60px; padding: 5px 10px; border-bottom: 1px solid #2a303a; }
+  .gb .board div.hl { background: #ffb000; color: #14181f; font-weight: 700; }
+
+  /* ---------- 5. Canon ---------- */
+  .cn { background: #f9fafb; height: 100%; padding: 14px; box-sizing: border-box; font-family: system-ui, sans-serif; color: #111827; }
+  .cn .top { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+  .cn .top span { background: #2563eb; color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 6px; }
+  .cn .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .cn .kpis div { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 8px; font-size: 11px; color: #6b7280; }
+  .cn .kpis b { display: block; color: #111827; font-size: 18px; }
+  .cn .chart { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; height: 46%; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Team Scaling: choose a visual world</h1>
+  <p class="lede">Rough first-screen sketches with real content. The layout, controls and chart stay standard; each world changes the type, colour, density and one signature move. Numbers are from the "Hire fast, then cut" scenario; other rows are illustrative./p>
+
+  <div class="grid">
+    <!-- 1. Assigned -->
+    <article class="card lead">
+      <div class="shot">
+        <div class="tc">
+          <div class="bar">TEAM SCALING <span>Copy link</span></div>
+          <div class="row">
+            <div class="form">
+              <div>People today <b>20</b></div>
+              <div>New hires / yr <b>20</b></div>
+              <div>Turnover <b>12%</b></div>
+              <div>Layoff in <b>month 24</b></div>
+              <div>Laid off <b>25%</b></div>
+            </div>
+            <div class="card2">
+              <div class="head">WEEKLY CARD · HIRE FAST, THEN CUT</div>
+              <span class="stamp">−45% OUTPUT</span><span style="font:12px system-ui">3 months after the layoff, for 35% fewer people</span>
+              <table>
+                <tr><th>Year</th><th>People</th><th>Output</th><th>Gap</th></tr>
+                <tr><td>1</td><td>31</td><td>24.0</td><td class="red">7.0</td></tr>
+                <tr><td>2</td><td>55</td><td>27.1</td><td class="red">27.9</td></tr>
+                <tr><td>3</td><td>41</td><td>19.8</td><td class="red">21.2</td></tr>
+                <tr><td>4</td><td>42</td><td>30.7</td><td class="red">11.3</td></tr>
+              </table>
+              <div class="line"></div><div class="line red"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker">THE ROLL</div>
+        <h2>Time Card</h2>
+        <p class="lineage">Factory punch clocks and weekly time cards, 1890s to 1970s</p>
+        <p class="thesis">Every month is a stamped row: people paid for versus work delivered.</p>
+        <div class="chips"><i style="background:#d9e6cf"></i><i style="background:#1d2a24"></i><i style="background:#c8202f"></i><i style="background:#f7f5ee"></i></div>
+        <p class="meta"><b>Signature move:</b> figures stamped in black ribbon, and red wherever output falls short of headcount.</p>
+        <p class="meta"><b>Risk:</b> reads as a nostalgic costume if the stamps decorate instead of carrying the gap.</p>
+        <p class="meta"><b>Borrowed from the declined options:</b></p>
+        <ul class="raises">
+          <li>Lines and states told apart by line form (solid, dashed, doubled), not only colour.</li>
+          <li>Research citations sit in the margin beside the claim they support.</li>
+          <li>On a phone, one result owns the screen; the next scenario is one swipe away.</li>
+          <li>Ramp-up and vacancy periods drawn as bars whose length is their exact duration.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 2. Pick -->
+    <article class="card">
+      <div class="shot">
+        <div class="iso">
+          <div class="t">Team Scaling</div>
+          <div class="h">After 48 months you have 42 people, but they deliver what 30.7 people would.</div>
+          <div class="lab">Headcount · each figure = 5 people</div>
+          <div class="figs">
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#1f3b73"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#1f3b73"/></svg>
+          </div>
+          <div class="lab" style="color:#e2412e">Real output</div>
+          <div class="figs">
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#e2412e"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#e2412e"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#e2412e"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#e2412e"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#e2412e"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#e2412e"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#e2412e"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#e2412e"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#e2412e"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#e2412e"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="#e2412e"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="#e2412e"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="none" stroke="#e2412e" stroke-width="1.5"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="none" stroke="#e2412e" stroke-width="1.5"/></svg>
+            <svg viewBox="0 0 18 34"><circle cx="9" cy="5" r="4.5" fill="none" stroke="#e2412e" stroke-width="1.5"/><path d="M2 12h14v12h-3v10H5V24H2z" fill="none" stroke="#e2412e" stroke-width="1.5"/></svg>
+          </div>
+          <div class="note">Empty figures = output you pay for but don't get.</div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker">IMPECCABLE’S PICK</div>
+        <h2>Isotype people count</h2>
+        <p class="lineage">Otto Neurath and Gerd Arntz pictorial statistics, Vienna 1920s to 30s</p>
+        <p class="thesis">Count people as people: each figure is five employees, filled only as far as they deliver.</p>
+        <div class="chips"><i style="background:#ffffff"></i><i style="background:#1f3b73"></i><i style="background:#e2412e"></i><i style="background:#222"></i></div>
+        <p class="meta"><b>Risk:</b> familiar from data journalism; also where most attempts at counting people land.</p>
+      </div>
+    </article>
+
+    <!-- 3. Guide map -->
+    <article class="card">
+      <div class="shot">
+        <div class="map">
+          <div class="t">Team<br>Scaling</div>
+          <div class="caps"><span>Steady growth</span><span>Hypergrowth</span><span class="c">20% layoff</span></div>
+          <div class="num"><b>42 people</b>, delivering like <b>30.7</b>. 8 teams, 2 still finding their feet.</div>
+          <svg class="isl" viewBox="0 0 400 260">
+            <path d="M40 150c10-60 80-90 140-70s70-50 130-30 80 90 40 130-120 20-170 30-150 0-140-60z" fill="#8ED462"/>
+            <path d="M150 140c20-25 70-20 80 5s-30 45-55 40-40-20-25-45z" fill="#F5F1E4"/>
+            <circle cx="300" cy="70" r="26" fill="#8ED462"/>
+            <rect x="90" y="120" width="54" height="20" rx="10" fill="#F5E211"/>
+            <text x="117" y="134" font-size="11" text-anchor="middle" font-family="system-ui" font-weight="700">Team 3</text>
+            <rect x="268" y="40" width="64" height="20" rx="10" fill="#FF705D"/>
+            <text x="300" y="54" font-size="11" text-anchor="middle" font-family="system-ui" font-weight="700">New team</text>
+          </svg>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker">ALTERNATE · COMPETITIVE</div>
+        <h2>Guide map</h2>
+        <p class="lineage">Zoo and garden guide maps</p>
+        <p class="thesis">Teams as coloured islands that swell, split and merge as people come and go.</p>
+        <div class="chips"><i style="background:#8ED462"></i><i style="background:#F5F1E4"></i><i style="background:#2C2E2A"></i><i style="background:#F5E211"></i><i style="background:#FF705D"></i></div>
+        <p class="meta"><b>Why it's here:</b> warmest and most human of the set; weaker for the headline numbers.</p>
+        <p class="meta"><b>Risk:</b> can feel childish next to a layoff.</p>
+      </div>
+    </article>
+
+    <!-- 4. Gate board -->
+    <article class="card">
+      <div class="shot">
+        <div class="gb">
+          <div class="pass">
+            <div class="seg"><small>Headcount</small><b>42</b></div>
+            <div class="seg"><small>Real output</small><b>30.7</b></div>
+            <div class="seg"><small>Efficiency</small><b>72%</b></div>
+          </div>
+          <div class="board">
+            <div><span>Steady growth</span><span>35</span><span>91%</span></div>
+            <div><span>Grow with juniors only</span><span>48</span><span>78%</span></div>
+            <div class="hl"><span>Hire fast, then cut</span><span>42</span><span>72%</span></div>
+            <div><span>Hypergrowth</span><span>118</span><span>58%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker">ALTERNATE · COMPETITIVE</div>
+        <h2>Boarding pass and gate board</h2>
+        <p class="lineage">Airline boarding passes and departure boards</p>
+        <p class="thesis">The result as a pass you can hand to leadership; changed numbers stay lit until noticed.</p>
+        <div class="chips"><i style="background:#fff"></i><i style="background:#14181f"></i><i style="background:#ffb000"></i><i style="background:#e7e9ec"></i></div>
+        <p class="meta"><b>Why it's here:</b> very clear and easy to compare; less warm, and doesn't read as being about people.</p>
+        <p class="meta"><b>Risk:</b> looks like a travel app if the board isn't clearly about teams.</p>
+      </div>
+    </article>
+
+    <!-- 5. Canon -->
+    <article class="card">
+      <div class="shot">
+        <div class="cn">
+          <div class="top">Team Scaling <span>Share</span></div>
+          <div class="kpis"><div>Headcount<b>42</b></div><div>Real output<b>30.7</b></div><div>Efficiency<b>72%</b></div></div>
+          <div class="chart"></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="kicker">THE STANDARD OPTION</div>
+        <h2>Clean analytics dashboard</h2>
+        <p class="thesis">What this category ships, done well.</p>
+        <div class="chips"><i style="background:#fff"></i><i style="background:#111827"></i><i style="background:#2563eb"></i></div>
+        <p class="meta"><b>Risk:</b> looks like every SaaS dashboard, by design.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="declined">
+    <h3>Also dealt, declined (each lent one idea to Time Card above)</h3>
+    <ul>
+      <li><b>Spectrogram rail:</b> too cold and specialist for HR. Kept: states told by line form.</li>
+      <li><b>Scholarly edition:</b> reads as a book, not a tool. Kept: citations beside claims.</li>
+      <li><b>Vertical video feed:</b> wrong register for a leadership argument. Kept: one result per phone screen.</li>
+      <li><b>Dance score:</b> nobody in HR reads it. Kept: bar length equals exact duration.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

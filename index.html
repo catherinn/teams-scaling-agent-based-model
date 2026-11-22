@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Team Scaling: what growing or cutting really does to team output</title>
     <meta name="description" content="Scaling up or scaling down, every change costs your team output. Simulate what hiring sprees and layoffs really do." />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%235b4bdb'/><path d='M3 12 L7 7 L10 9 L13 4' stroke='white' stroke-width='2' fill='none'/></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23b4472b'/><path d='M3 12 L7 7 L10 9 L13 4' stroke='white' stroke-width='2' fill='none'/></svg>" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
@@ -19,11 +19,11 @@
         <p class="disclaimer">A tool to start a conversation, not a forecast. Every number can be adjusted under <a href="#controls" id="open-advanced">Advanced assumptions</a>.</p>
         <div class="intro">
           <div>
-            <h2>⬆ Scaling up</h2>
+            <h2><svg class="dir" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14 L10 6 L16 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scaling up</h2>
             <p>New people need months to ramp up, and every joiner sets their team back. Teams split as they grow, and coordination eats more time. Hire too fast and output per person collapses.</p>
           </div>
           <div>
-            <h2>⬇ Scaling down</h2>
+            <h2><svg class="dir" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6 L10 14 L16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scaling down</h2>
             <p>Layoffs and high turnover remove more output than headcount. Knowledge leaves with people, teams are merged, the atmosphere suffers and more people quit.</p>
           </div>
         </div>
@@ -31,30 +31,38 @@
     </header>
 
     <main class="wrap">
-      <section class="presets" aria-label="Scenarios">
-        <span class="label">Try a scenario:</span>
+      <section class="presets" aria-labelledby="presets-title">
+        <h2 id="presets-title" class="presets-title">Try a scenario on your team</h2>
         <div id="presets"></div>
       </section>
 
       <div class="layout">
-        <aside id="controls" aria-label="Parameters"></aside>
+        <aside id="controls" aria-label="Your numbers" tabindex="-1">
+          <div class="sheet-head">
+            <b>Adjust the numbers</b>
+            <button type="button" id="sheet-close" class="ghost">Done</button>
+          </div>
+        </aside>
 
         <section class="results">
-          <p id="headline" class="headline" aria-live="polite"></p>
+          <p id="scenario-note" class="scenario-note" hidden></p>
+          <div id="headline" class="headline" aria-live="polite"></div>
           <div id="cards" class="cards"></div>
 
           <div class="panel">
             <div class="panel-head">
-              <h2>Output over time <span class="info" tabindex="0" role="button" aria-label="About this chart">i<span class="info-pop" role="tooltip">We simulate your organisation <span id="nruns"></span> times, because hiring and leaving involve chance. The line is the typical result, the shaded area the likely range (8 out of 10 runs). Output is counted in people working as productively as your team does today.</span></span></h2>
+              <h2>Output over time <span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="pop-chart" aria-label="About this chart">i</button><span class="info-pop" id="pop-chart" role="note">We simulate your organisation <span id="nruns"></span> times, because hiring and leaving involve chance. The line is the typical result, the shaded area the likely range (8 out of 10 runs). Output is counted in people working as productively as your team does today.</span></span></h2>
               <div class="legend">
                 <span><i class="sw sw-head"></i>Headcount (what leaders expect)</span>
                 <span><i class="sw sw-real"></i>Real output</span>
+                <span><i class="sw sw-gap"></i>Lost output</span>
                 <span><i class="sw sw-band"></i>Likely range</span>
                 <span id="legend-base" hidden><i class="sw sw-base"></i>Without the layoff</span>
               </div>
             </div>
             <div class="chart-wrap">
               <div id="chart" class="chart"></div>
+              <p id="chart-summary" class="sr-only" aria-live="polite"></p>
               <div id="chart-empty" class="chart-empty" hidden>
                 <p><b>What happens when your team changes?</b><br>Pick a scenario above, or move a slider on the left.</p>
               </div>
@@ -63,15 +71,16 @@
 
           <div class="panel" id="team-panel">
             <div class="panel-head">
-              <h2>Teams in month <span id="team-month"></span> <span class="info" tabindex="0" role="button" aria-label="About the team view">i<span class="info-pop" role="tooltip">Each box is a team, each dot a person, from one typical run. The colour shows how well the team works together: it improves over time and drops when people join or leave, or when teams are split or merged. Drag the slider to go back in time.</span></span></h2>
+              <h2>Teams in month <span id="team-month"></span> <span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="pop-teams" aria-label="About the team view">i</button><span class="info-pop" id="pop-teams" role="note">Each box is a team, each dot a person, from one typical run. The colour shows how well the team works together: it improves over time and drops when people join or leave, or when teams are split or merged. Drag the slider to go back in time.</span></span></h2>
               <div class="legend">
-                <span title="New team. People are getting to know each other and are polite and careful. Output is low."><i class="sw st-forming"></i>Forming</span>
-                <span title="Differences come out: friction about roles and ways of working. Output starts to rise."><i class="sw st-storming"></i>Storming</span>
-                <span title="The team has agreed how it works together. Output is good."><i class="sw st-norming"></i>Norming</span>
-                <span title="The team runs smoothly on its own. Full output."><i class="sw st-performing"></i>Performing</span>
+                <span><i class="sw st-forming"></i>Forming</span>
+                <span><i class="sw st-storming"></i>Storming</span>
+                <span><i class="sw st-norming"></i>Norming</span>
+                <span><i class="sw st-performing"></i>Performing</span>
               </div>
             </div>
             <input id="month-slider" type="range" min="0" value="0" aria-label="Month to show" />
+            <p id="team-summary" class="team-summary" aria-live="polite"></p>
             <div id="teams" class="teams"></div>
             <details class="stages">
               <summary>What do the stages mean?</summary>
@@ -88,6 +97,7 @@
           <div class="actions">
             <button id="share" type="button">Copy link to this scenario</button>
             <button id="reset" type="button" class="ghost">Reset</button>
+            <button id="undo" type="button" class="link" hidden>Undo reset</button>
           </div>
         </section>
       </div>
@@ -182,6 +192,7 @@
       <p class="credits">Based on the agent-based <a href="https://github.com/catherinn/teams-scaling-agent-based-model/tree/main/netlogo" target="_blank" rel="noopener">NetLogo model “Product Team Scaling”</a> by K. Lechner (2023). Details, sources and code on <a href="https://github.com/catherinn/teams-scaling-agent-based-model" target="_blank" rel="noopener">GitHub</a>. © 2023-2026 K. Lechner. All rights reserved.</p>
     </main>
 
+    <button type="button" id="adjust" class="adjust" aria-controls="controls" aria-expanded="false">Adjust the numbers</button>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

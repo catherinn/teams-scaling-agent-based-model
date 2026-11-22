@@ -1,7 +1,7 @@
 import { DEFAULTS, insights, runMany, withoutLayoff, type Params, type Summary } from "./model";
 import { drawChart } from "./chart";
 import { setupFeedback } from "./feedback";
-import { SCENARIOS, applyScenario } from "./scenarios";
+import { SCENARIOS, applyScenario, type Scenario } from "./scenarios";
 
 type Key = keyof Params;
 
@@ -14,6 +14,8 @@ interface Control {
   unit?: string;
   help?: string;
   format?: (v: number) => string;
+  /** Show an editable number instead of a read-only value, for exact planning figures. */
+  typed?: boolean;
 }
 
 const pct = (v: number) => `${v}%`;
@@ -23,15 +25,15 @@ const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "
   {
     title: "Your organisation",
     controls: [
-      { key: "startHeadcount", label: "People today", min: 1, max: 500, step: 1 },
-      { key: "established", label: "Existing team", toggle: true, help: "On: your team as it is today, counted as 100%. Off: everyone is newly hired today and starts from scratch." },
+      { key: "startHeadcount", label: "People today", min: 1, max: 500, step: 1, typed: true },
+      { key: "established", label: "Existing team", toggle: true, help: "On: your team as it works today, settled in and fully productive. Off: everyone is hired today and starts from scratch." },
       { key: "months", label: "Time horizon", min: 12, max: 96, step: 6, format: (v) => `${v} months` },
     ],
   },
   {
     title: "Hiring",
     controls: [
-      { key: "hiresPerYear", label: "New hires per year", min: 0, max: 300, step: 1 },
+      { key: "hiresPerYear", label: "New hires per year", min: 0, max: 300, step: 1, typed: true },
       { key: "seniorShare", label: "Seniors among new hires", min: 0, max: 100, step: 5, format: pct },
       { key: "attritionPerYear", label: "Staff turnover per year", min: 0, max: 50, step: 1, format: pct, help: "Share of people who leave voluntarily each year. Above about 10%, the atmosphere suffers." },
       { key: "backfill", label: "Replace people who leave", toggle: true, help: "Each leaver is replaced by a new hire after the vacancy is filled." },
@@ -49,25 +51,25 @@ const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "
     title: "Advanced assumptions",
     advanced: true,
     controls: [
-      { key: "splitAt", label: "Split teams at size", min: 6, max: 20, step: 1 },
-      { key: "minTeamSize", label: "Merge teams below size", min: 2, max: 5, step: 1 },
+      { key: "splitAt", label: "Split teams at size", min: 6, max: 20, step: 1, help: "A team that grows to this size is split in two." },
+      { key: "minTeamSize", label: "Merge teams below size", min: 2, max: 5, step: 1, help: "Smaller teams are merged into others." },
       { key: "freeTeamSize", label: "Team size without extra overhead", min: 2, max: 10, step: 1, help: "Up to this size, a team communicates without losing efficiency." },
-      { key: "pairCost", label: "Cost per extra communication pair", min: 0, max: 0.05, step: 0.001, format: (v) => `${(v * 100).toFixed(1)}%`, help: "Efficiency lost for each pair of people beyond that size." },
-      { key: "crossTeamCost", label: "Overhead when teams double", min: 0, max: 0.2, step: 0.01, format: (v) => `${Math.round(v * 100)}%`, help: "Coordination overhead each time the number of teams doubles." },
-      { key: "disruption", label: "Team setback per joiner/leaver", min: 0, max: 0.25, step: 0.01, format: (v) => `${Math.round(v * 100)}%` },
-      { key: "reorgPenalty", label: "Team setback per split/merge", min: 0, max: 0.4, step: 0.01, format: (v) => `${Math.round(v * 100)}%` },
-      { key: "monthsToPerform", label: "Months for a new team to perform", min: 2, max: 24, step: 1 },
-      { key: "seniorRampMonths", label: "Senior ramp-up (months)", min: 1, max: 12, step: 1 },
-      { key: "juniorRampMonths", label: "Junior ramp-up (months)", min: 1, max: 18, step: 1 },
-      { key: "juniorToSeniorMonths", label: "Junior to full speed (months)", min: 6, max: 48, step: 1 },
+      { key: "pairCost", label: "Overhead per extra pair of colleagues", min: 0, max: 0.05, step: 0.001, format: (v) => `${(v * 100).toFixed(1)}%`, help: "Bigger teams have more people who need to stay in sync. This is the efficiency lost for each extra pair beyond that size." },
+      { key: "crossTeamCost", label: "Overhead when teams double", min: 0, max: 0.2, step: 0.01, format: (v) => `${Math.round(v * 100)}%`, help: "Time spent aligning across teams, added each time the number of teams doubles." },
+      { key: "disruption", label: "Team setback per joiner or leaver", min: 0, max: 0.25, step: 0.01, format: (v) => `${Math.round(v * 100)}%`, help: "How far a team falls back towards forming when someone joins or leaves." },
+      { key: "reorgPenalty", label: "Team setback per split or merge", min: 0, max: 0.4, step: 0.01, format: (v) => `${Math.round(v * 100)}%`, help: "How far a team falls back when it is split or merged with another." },
+      { key: "monthsToPerform", label: "Months for a new team to perform", min: 2, max: 24, step: 1, help: "Time for an undisturbed new team to reach full output." },
+      { key: "seniorRampMonths", label: "Senior ramp-up (months)", min: 1, max: 12, step: 1, help: "Months until an experienced hire knows the product and the people." },
+      { key: "juniorRampMonths", label: "Junior ramp-up (months)", min: 1, max: 18, step: 1, help: "Months until a junior hire is onboarded." },
+      { key: "juniorToSeniorMonths", label: "Junior to full speed (months)", min: 6, max: 48, step: 1, help: "Months until a junior is as productive as a senior." },
       { key: "knowledgeLoss", label: "Knowledge lost per leaver", min: 0, max: 1, step: 0.05, format: (v) => `${Math.round(v * 100)}%`, help: "Share of a leaver's capability their teammates must rebuild." },
-      { key: "backfillMonths", label: "Months to fill a vacancy", min: 0, max: 12, step: 1 },
+      { key: "backfillMonths", label: "Months to fill a vacancy", min: 0, max: 12, step: 1, help: "How long a seat stays empty before the replacement starts." },
       { key: "healthyTurnover", label: "Healthy turnover", min: 0, max: 30, step: 1, format: (v) => `${v}%/yr`, help: "Turnover below this level does not affect the atmosphere." },
-      { key: "turnoverMoraleCost", label: "Atmosphere cost of turnover", min: 0, max: 1.5, step: 0.05, format: (v) => `${Math.round(v * 10)}% per +10 pts`, help: "Output lost by everyone who stays, per 10 points of yearly turnover above the healthy level." },
+      { key: "turnoverMoraleCost", label: "Atmosphere cost of turnover", min: 0, max: 1.5, step: 0.05, format: (v) => `${Math.round(v * 10)}% per 10 pts`, help: "Output lost by everyone who stays, per 10 points of yearly turnover above the healthy level." },
       { key: "moraleDrop", label: "Survivor morale drop", min: 0, max: 40, step: 1, format: pct, help: "Output lost by remaining staff right after a layoff, recovering over 12 months." },
-      { key: "survivorAttritionBoost", label: "Extra turnover after a layoff", min: 0, max: 40, step: 1, format: (v) => `+${v}%/yr` },
-      { key: "seniorCost", label: "Senior salary vs junior", min: 1, max: 3, step: 0.1, format: (v) => `${v.toFixed(1)}×` },
-      { key: "runs", label: "Simulated runs", min: 10, max: 200, step: 10 },
+      { key: "survivorAttritionBoost", label: "Extra turnover after a layoff", min: 0, max: 40, step: 1, format: (v) => `+${v}%/yr`, help: "More people quit in the 12 months after a layoff." },
+      { key: "seniorCost", label: "Senior salary vs junior", min: 1, max: 3, step: 0.1, format: (v) => `${v.toFixed(1)}×`, help: "Only used for output per salary, which this page does not show yet." },
+      { key: "runs", label: "Simulated runs", min: 10, max: 200, step: 10, help: "More runs give a smoother result but take longer." },
     ],
   },
 ];
@@ -95,16 +97,40 @@ function writeUrl() {
   history.replaceState(null, "", s ? `?${s}` : location.pathname);
 }
 
+/** Notes shown under a control when a value had to be changed to keep the settings consistent. */
+const warnings = new Map<Key, string>();
+
 function sanitize() {
   params.minTeamSize = Math.max(2, Math.round(params.minTeamSize));
-  params.splitAt = Math.max(params.splitAt, params.minTeamSize * 2);
-  if (params.layoffMonth > params.months) params.layoffMonth = 0;
+  const minSplit = params.minTeamSize * 2;
+  if (params.splitAt < minSplit) {
+    params.splitAt = minSplit;
+    warnings.set("splitAt", `Raised to ${minSplit}: a team must reach twice the merge size before it splits.`);
+  }
+  if (params.layoffMonth > params.months) {
+    warnings.set("layoffMonth", `The layoff in month ${params.layoffMonth} was removed: it falls after the ${params.months}-month horizon.`);
+    params.layoffMonth = 0;
+  }
 }
 
 // ---------- controls ----------
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const inputs = new Map<Key, { input: HTMLInputElement; out?: HTMLOutputElement; c?: Control }>();
+const inputs = new Map<Key, { input: HTMLInputElement; row: HTMLElement; out?: HTMLOutputElement; num?: HTMLInputElement; warn: HTMLElement; c?: Control }>();
+let activeScenario: number | null = null;
+
+function setFill(input: HTMLInputElement) {
+  const min = Number(input.min), max = Number(input.max);
+  const pct = max > min ? ((Number(input.value) - min) / (max - min)) * 100 : 0;
+  input.style.setProperty("--fill", `${pct}%`);
+}
+
+/** The visitor changed something by hand: the active scenario no longer describes the settings. */
+function leaveScenario() {
+  if (activeScenario === null) return;
+  activeScenario = null;
+  renderScenarioState();
+}
 
 function buildControls() {
   const root = $("controls");
@@ -116,32 +142,58 @@ function buildControls() {
     for (const c of g.controls) {
       const row = document.createElement("label");
       row.className = "control";
+      const warn = document.createElement("span");
+      warn.className = "warn";
+      warn.setAttribute("aria-live", "polite");
       if ("toggle" in c) {
         row.classList.add("toggle");
         row.innerHTML = `<input type="checkbox"><span>${c.label}</span>`;
         const input = row.querySelector("input")!;
         input.addEventListener("change", () => {
           (params as any)[c.key] = input.checked;
+          warnings.delete(c.key);
+          leaveScenario();
           update();
         });
-        inputs.set(c.key, { input });
+        inputs.set(c.key, { input, row, warn });
       } else {
-        row.innerHTML = `<span class="row"><span>${c.label}</span><output></output></span><input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
-        const input = row.querySelector("input")!;
-        const out = row.querySelector("output")!;
-        input.addEventListener("input", () => {
-          (params as any)[c.key] = Number(input.value);
-          out.textContent = (c.format ?? String)(Number(input.value));
+        const value = c.typed
+          ? `<input class="num" type="number" inputmode="numeric" min="${c.min}" max="${c.max}" step="${c.step}" aria-label="${c.label}, exact number">`
+          : `<output></output>`;
+        row.innerHTML = `<span class="row"><span>${c.label}</span>${value}</span><input type="range" min="${c.min}" max="${c.max}" step="${c.step}">`;
+        const input = row.querySelector<HTMLInputElement>('input[type="range"]')!;
+        const out = row.querySelector("output") ?? undefined;
+        const num = row.querySelector<HTMLInputElement>("input.num") ?? undefined;
+        const set = (v: number) => {
+          (params as any)[c.key] = v;
+          if (out) out.textContent = (c.format ?? String)(v);
+          setFill(input);
+          warnings.delete(c.key);
+          if (c.key === "minTeamSize") warnings.delete("splitAt");
+          leaveScenario();
           update();
+        };
+        input.addEventListener("input", () => {
+          if (num) num.value = input.value;
+          set(Number(input.value));
         });
-        inputs.set(c.key, { input, out, c });
+        if (num) {
+          // A typed number may sit outside the slider's range only up to the allowed maximum.
+          num.addEventListener("change", () => {
+            const v = Math.round(Math.min(c.max, Math.max(c.min, Number(num.value) || c.min)));
+            num.value = String(v);
+            input.value = String(v);
+            set(v);
+          });
+        }
+        inputs.set(c.key, { input, row, out, num, warn, c });
       }
       if (c.help) {
-        row.title = c.help;
         const h = document.createElement("small");
         h.textContent = c.help;
         row.appendChild(h);
       }
+      row.appendChild(warn);
       box.appendChild(row);
     }
     root.appendChild(box);
@@ -149,89 +201,144 @@ function buildControls() {
 }
 
 function syncControls() {
-  for (const [k, { input, out, c }] of inputs) {
+  for (const [k, { input, out, num, c }] of inputs) {
     if (input.type === "checkbox") input.checked = Boolean(params[k]);
     else {
       if (k === "layoffMonth") input.max = String(params.months);
       input.value = String(params[k]);
+      if (num) num.value = String(params[k]);
       if (out && c) out.textContent = (c.format ?? String)(Number(params[k]));
+      setFill(input);
     }
   }
 }
 
+function renderWarnings() {
+  for (const [k, { warn }] of inputs) warn.textContent = warnings.get(k) ?? "";
+}
+
+/** Briefly highlight the controls a scenario changed, so the visitor sees what it did. */
+function flashChanged(before: Params) {
+  for (const [k, { row }] of inputs) {
+    if (before[k] === params[k]) continue;
+    row.classList.remove("changed");
+    void row.offsetWidth; // restart the animation
+    row.classList.add("changed");
+    setTimeout(() => row.classList.remove("changed"), 2000);
+  }
+}
+
+const presetButtons: HTMLButtonElement[] = [];
+
 function buildPresets() {
   const root = $("presets");
-  for (const sc of SCENARIOS) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = sc.name;
-    b.title = sc.description;
-    b.addEventListener("click", () => {
-      Object.assign(params, applyScenario(params, sc));
-      update(true);
+  const groups: [Scenario["group"], string][] = [["grow", "Growing"], ["shrink", "Shrinking"]];
+  for (const [g, label] of groups) {
+    const row = document.createElement("div");
+    row.className = "preset-group";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", label);
+    row.innerHTML = `<span class="group-label" aria-hidden="true">${label}</span>`;
+    SCENARIOS.forEach((sc, idx) => {
+      if (sc.group !== g) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = sc.name;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        const before = { ...params };
+        Object.assign(params, applyScenario(params, sc));
+        activeScenario = idx;
+        warnings.clear();
+        renderScenarioState();
+        update(true);
+        flashChanged(before);
+      });
+      presetButtons[idx] = b;
+      row.appendChild(b);
     });
-    root.appendChild(b);
+    root.appendChild(row);
   }
+}
+
+function renderScenarioState() {
+  presetButtons.forEach((b, i) => b?.setAttribute("aria-pressed", String(i === activeScenario)));
+  const note = $("scenario-note");
+  if (activeScenario === null) {
+    note.hidden = true;
+    return;
+  }
+  const sc = SCENARIOS[activeScenario];
+  note.innerHTML = `<b>${sc.name}:</b> ${sc.description}${sheetQuery.matches ? "" : " The changed numbers are highlighted on the left."}`;
+  note.hidden = false;
 }
 
 // ---------- rendering ----------
 
 const fmt = (v: number, d = 0) => v.toLocaleString("en", { maximumFractionDigits: d, minimumFractionDigits: d });
+const STAGES = ["forming", "storming", "norming", "performing"] as const;
 let summary: Summary;
 
 function render(base?: Summary) {
   const i = insights(params, summary, base);
-  const last = summary.bands[summary.bands.length - 1];
 
-  let headline = `After ${params.months} months you have <b>${fmt(i.finalHeadcount)} people</b>, ${i.efficiency >= 1 ? "and" : "but"} they deliver what <b>${fmt(i.finalOutput, 1)}</b> people at today's productivity would: <b>${fmt(i.efficiency * 100)}%</b> of what headcount suggests.`;
+  let lead = `After ${params.months} months you have <b>${fmt(i.finalHeadcount)} people</b>, ${i.efficiency >= 1 ? "and" : "but"} they deliver what <b>${fmt(i.finalOutput, 1)}</b> people working at today's pace would: <em>${fmt(i.efficiency * 100)}%</em> of what headcount suggests.`;
   if (i.layoff) {
-    headline = `Three months after the layoff you have <b>${fmt(i.layoff.headcountCut)}% fewer people</b> than without it, but <b>${fmt(i.layoff.outputCut)}% less output</b>. ` + headline;
+    lead = `Three months after the layoff you have <b>${fmt(i.layoff.headcountCut)}% fewer people</b> than without it, but <em>${fmt(i.layoff.outputCut)}% less output</em>. ` + lead;
+  }
+  const avgGap = i.lostPersonMonths / params.months;
+  const sub: string[] = [];
+  if (avgGap >= 0.5) sub.push(`On average, the gap between headcount and output is the work of <b>${fmt(avgGap, avgGap < 10 ? 1 : 0)} full-time people</b>.`);
+  if (i.layoff) {
+    const lostYears = i.layoff.lostPersonMonths / 12;
+    const savedYears = i.layoff.savedPersonMonths / 12;
+    sub.push(`From the layoff on, you save about ${fmt(savedYears, 1)} years of salaries but lose ${fmt(lostYears, 1)} years of full-speed work.`);
   }
   // Nothing changes: invite the visitor instead of showing a result they did not ask for.
   const nothingChanges =
     params.established && params.hiresPerYear === 0 && params.attritionPerYear === 0 && !(params.layoffMonth > 0 && params.layoffPercent > 0);
-  // Nothing changes yet: no summary, just an invitation over the chart.
-  $("headline").innerHTML = headline;
+  $("headline").innerHTML = `<p>${lead}</p>${sub.length ? `<p>${sub.join(" ")}</p>` : ""}`;
   $("headline").hidden = nothingChanges;
   $("chart-empty").hidden = !nothingChanges;
   $("team-panel").hidden = nothingChanges;
 
-  const cards: [string, string, string][] = [
-    ["Headcount", fmt(i.finalHeadcount), `in month ${params.months}`],
-    ["Real output", fmt(i.finalOutput, 1), "people at today's productivity"],
-    ["Efficiency", `${fmt(i.efficiency * 100)}%`, "real output ÷ headcount"],
-    ["Lost to friction", fmt(i.lostPersonMonths), "person-months over the period"],
-    ["Teams", fmt(last.teams, 1), `in month ${params.months}`],
+  const cards: [string, string, string, string][] = [
+    ["", "Headcount", fmt(i.finalHeadcount), `people in month ${params.months}`],
+    ["real", "Real output", fmt(i.finalOutput, 1), "people at today's pace"],
+    ["", "Efficiency", `${fmt(i.efficiency * 100)}%`, "output per person"],
   ];
-  if (i.layoff) {
-    cards.push(["Layoff: output lost", fmt(i.layoff.lostPersonMonths), `person-months vs ${fmt(i.layoff.savedPersonMonths)} salary-months saved`]);
-  }
   $("cards").hidden = nothingChanges;
-  $("cards").innerHTML = cards.map(([t, v, s]) => `<div class="card"><div class="t">${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  $("cards").innerHTML = cards.map(([cls, t, v, s]) => `<div class="card ${cls}"><div class="t">${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
 
   $("nruns").textContent = String(params.runs);
   $("legend-base").hidden = !base;
-  drawChart($("chart"), summary.bands, base?.bands, params.layoffMonth > 0 && params.layoffPercent > 0 ? params.layoffMonth : 0);
+  const hasLayoff = params.layoffMonth > 0 && params.layoffPercent > 0;
+  const chartSummary = nothingChanges
+    ? `Chart: with nothing changing, headcount and output both stay at ${fmt(i.finalHeadcount)} people.`
+    : `Chart of headcount and real output over ${params.months} months. Headcount ends at ${fmt(i.finalHeadcount)}, real output at ${fmt(i.finalOutput, 1)} people${hasLayoff ? `, with a layoff in month ${params.layoffMonth}` : ""}.`;
+  $("chart-summary").textContent = chartSummary;
+  drawChart($("chart"), summary.bands, base?.bands, hasLayoff ? params.layoffMonth : 0, chartSummary);
 
   const slider = $<HTMLInputElement>("month-slider");
   slider.max = String(params.months);
   if (Number(slider.value) > params.months || slider.dataset.follow !== "0") slider.value = String(params.months);
   renderTeams();
+  renderWarnings();
 }
 
 function renderTeams() {
   const slider = $<HTMLInputElement>("month-slider");
+  setFill(slider);
   const m = Number(slider.value);
   $("team-month").textContent = String(m);
   const snap = summary.sample.snapshots[m] ?? [];
   const teams = [...snap].sort((a, b) => a.id - b.id);
   const shown = teams.slice(0, 120);
+  const counts = STAGES.map((st) => [st, teams.filter((t) => t.stage === st).length] as const).filter(([, c]) => c > 0);
+  $("team-summary").textContent = `${teams.length} ${teams.length === 1 ? "team" : "teams"}: ${counts.map(([st, c]) => `${c} ${st}`).join(", ")}.`;
   $("teams").innerHTML =
     shown
-      .map(
-        (t) =>
-          `<div class="team st-${t.stage}" title="Team of ${t.size}, ${t.stage}: output ${t.output.toFixed(1)}">${"<i></i>".repeat(t.size)}</div>`,
-      )
+      .map((t) => `<div class="team st-${t.stage}" title="Team of ${t.size}, ${t.stage}">${"<i></i>".repeat(t.size)}</div>`)
       .join("") + (teams.length > shown.length ? `<div class="more">+${teams.length - shown.length} more teams</div>` : "");
 }
 
@@ -239,6 +346,8 @@ let timer = 0;
 function update(syncInputs = false) {
   sanitize();
   if (syncInputs) syncControls();
+  else if (warnings.size) syncControls(); // a sanitised value must show on its control
+  renderWarnings();
   writeUrl();
   clearTimeout(timer);
   timer = window.setTimeout(() => {
@@ -248,11 +357,52 @@ function update(syncInputs = false) {
   }, 60);
 }
 
+// ---------- mobile sheet ----------
+
+const sheetQuery = window.matchMedia("(max-width: 860px)");
+
+function setSheet(open: boolean) {
+  const aside = $("controls");
+  const btn = $("adjust");
+  aside.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  if (open) {
+    // Keep the headline and chart in view above the sheet while adjusting.
+    const target = $("headline").hidden ? document.querySelector(".results") : document.querySelector(".chart-wrap")?.closest(".panel");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    aside.focus({ preventScroll: true });
+  } else if (sheetQuery.matches) {
+    btn.focus({ preventScroll: true });
+  }
+}
+
+// ---------- info popovers ----------
+
+function setupInfo() {
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("button.info")];
+  const closeAll = (except?: HTMLButtonElement) => buttons.forEach((b) => b !== except && b.setAttribute("aria-expanded", "false"));
+  for (const b of buttons) {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = b.getAttribute("aria-expanded") !== "true";
+      closeAll(b);
+      b.setAttribute("aria-expanded", String(open));
+    });
+  }
+  document.addEventListener("click", () => closeAll());
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    closeAll();
+    if ($("controls").classList.contains("open")) setSheet(false);
+  });
+}
+
 // ---------- boot ----------
 
 readUrl();
 buildPresets();
 buildControls();
+setupInfo();
 $<HTMLInputElement>("month-slider").addEventListener("input", (e) => {
   const s = e.target as HTMLInputElement;
   s.dataset.follow = s.value === s.max ? "1" : "0";
@@ -263,8 +413,14 @@ $("open-advanced").addEventListener("click", (e) => {
   const adv = document.querySelector<HTMLDetailsElement>("#controls details");
   if (!adv) return;
   adv.open = true;
-  adv.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (sheetQuery.matches) {
+    setSheet(true);
+    adv.scrollIntoView({ block: "start" });
+  } else adv.scrollIntoView({ behavior: "smooth", block: "start" });
 });
+$("adjust").addEventListener("click", () => setSheet(true));
+$("sheet-close").addEventListener("click", () => setSheet(false));
+sheetQuery.addEventListener("change", () => setSheet(false));
 $("share").addEventListener("click", async () => {
   const b = $("share");
   try {
@@ -275,8 +431,26 @@ $("share").addEventListener("click", async () => {
   }
   setTimeout(() => (b.textContent = "Copy link to this scenario"), 1600);
 });
+let undoState: { params: Params; scenario: number | null } | null = null;
+let undoTimer = 0;
 $("reset").addEventListener("click", () => {
+  undoState = { params: { ...params }, scenario: activeScenario };
   Object.assign(params, DEFAULTS);
+  activeScenario = null;
+  warnings.clear();
+  renderScenarioState();
+  update(true);
+  $("undo").hidden = false;
+  clearTimeout(undoTimer);
+  undoTimer = window.setTimeout(() => ($("undo").hidden = true), 10000);
+});
+$("undo").addEventListener("click", () => {
+  if (!undoState) return;
+  Object.assign(params, undoState.params);
+  activeScenario = undoState.scenario;
+  undoState = null;
+  $("undo").hidden = true;
+  renderScenarioState();
   update(true);
 });
 update(true);

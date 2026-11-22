@@ -13,6 +13,8 @@
     "deploy": "npm test && npm run build && touch dist/.nojekyll && git -C dist init -q -b gh-pages && git -C dist add -A && git -C dist commit -q -m deploy && git -C dist push -f -q \"$(git remote get-url origin)\" gh-pages && rm -rf dist/.git"
   },
   "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/source-sans-3": "^5.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.0"
