@@ -85,7 +85,7 @@ function render(el: HTMLElement) {
 
   el.innerHTML = `
 <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${summary} Use the left and right arrow keys to read month by month.">
-  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--gap)" opacity="0.12"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--gap)" stroke-width="2" opacity="0.55"/></pattern></defs>
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-bg" width="6" height="6"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
   ${yTicks.map((v) => `<line class="grid" x1="${M.l}" x2="${W - M.r}" y1="${f(y(v))}" y2="${f(y(v))}"/><text class="ax" x="${M.l - 8}" y="${f(y(v) + 4)}" text-anchor="end">${+v.toFixed(1)}</text>`).join("")}
   ${xTicks.map((m) => `<text class="ax" x="${f(x(m))}" y="${H - M.b + 18}" text-anchor="middle">${m}</text>`).join("")}
   <text class="ax" x="${W - M.r}" y="${H - 2}" text-anchor="end">months</text>

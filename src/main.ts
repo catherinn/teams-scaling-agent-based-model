@@ -302,13 +302,8 @@ function render(base?: Summary) {
   $("chart-empty").hidden = !nothingChanges;
   $("team-panel").hidden = nothingChanges;
 
-  const cards: [string, string, string, string][] = [
-    ["", "Headcount", fmt(i.finalHeadcount), `people in month ${params.months}`],
-    ["real", "Real output", fmt(i.finalOutput, 1), "people at today's pace"],
-    ["", "Efficiency", `${fmt(i.efficiency * 100)}%`, "output per person"],
-  ];
-  $("cards").hidden = nothingChanges;
-  $("cards").innerHTML = cards.map(([cls, t, v, s]) => `<div class="card ${cls}"><div class="t">${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  $("figures").hidden = nothingChanges;
+  $("figures").innerHTML = figureRows(i.finalHeadcount, i.finalOutput, i.efficiency);
 
   $("nruns").textContent = String(params.runs);
   $("legend-base").hidden = !base;
@@ -324,6 +319,48 @@ function render(base?: Summary) {
   if (Number(slider.value) > params.months || slider.dataset.follow !== "0") slider.value = String(params.months);
   renderTeams();
   renderWarnings();
+}
+
+// ---------- figures (Isotype) ----------
+
+const FIG_HEAD = '<circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/>';
+const FIG_OUTLINE = '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.6 1.8"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g>';
+let figId = 0;
+
+/** One figure: `fill` 0..1 is the share drawn solid; `outline` draws the empty remainder dashed. */
+function figure(fill: number, outline: boolean) {
+  const id = `fc${figId++}`;
+  const solid = fill >= 0.999 ? `<g fill="currentColor">${FIG_HEAD}</g>`
+    : fill > 0.02 ? `<clipPath id="${id}"><rect width="${(18 * fill).toFixed(2)}" height="34"/></clipPath><g fill="currentColor" clip-path="url(#${id})">${FIG_HEAD}</g>` : "";
+  return `<svg viewBox="0 0 18 34" aria-hidden="true">${outline && fill < 0.999 ? FIG_OUTLINE : ""}${solid}</svg>`;
+}
+
+/** People per figure, so the larger row stays at about 20 figures or fewer. */
+function figureUnit(v: number) {
+  for (const u of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000]) if (v / u <= 20) return u;
+  return Math.ceil(v / 20);
+}
+
+function figureRows(head: number, out: number, eff: number) {
+  const unit = figureUnit(Math.max(head, out));
+  const n = head / unit;
+  const headFigs: string[] = [];
+  for (let k = 0; k < n - 0.02; k++) headFigs.push(figure(Math.min(1, n - k), false));
+  const o = out / unit;
+  const slots = Math.max(headFigs.length, Math.ceil(o - 0.02));
+  const outFigs: string[] = [];
+  for (let k = 0; k < slots; k++) outFigs.push(figure(Math.max(0, Math.min(1, o - k)), k < n - 0.02));
+  const per = unit === 1 ? "1 person" : `${fmt(unit)} people`;
+  return `
+<div class="fig-row head" role="img" aria-label="Headcount: ${fmt(head)} people">
+  <span class="label">Headcount</span><span class="figs">${headFigs.join("")}</span>
+  <span class="total"><b>${fmt(head)}</b><span>people in month ${params.months}</span></span>
+</div>
+<div class="fig-row out" role="img" aria-label="Real output: what ${fmt(out, 1)} people at today's pace would deliver, ${fmt(eff * 100)}% of headcount">
+  <span class="label">Real output</span><span class="figs">${outFigs.join("")}</span>
+  <span class="total"><b>${fmt(out, 1)}</b><span>${fmt(eff * 100)}% of headcount</span></span>
+</div>
+<p class="fig-key"><span>${figure(1, false)}Each figure = ${per}</span><span class="out-key">${figure(0, true)}Empty figure = output you pay for but don't get</span></p>`;
 }
 
 function renderTeams() {
@@ -419,6 +456,8 @@ $("open-advanced").addEventListener("click", (e) => {
   } else adv.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 $("adjust").addEventListener("click", () => setSheet(true));
+// The floating button appears once the scenario rows are out of view, so it never hides the chosen scenario.
+new IntersectionObserver(([e]) => $("adjust").classList.toggle("show", !e.isIntersecting)).observe(document.querySelector(".presets")!);
 $("sheet-close").addEventListener("click", () => setSheet(false));
 sheetQuery.addEventListener("change", () => setSheet(false));
 $("share").addEventListener("click", async () => {
@@ -453,5 +492,25 @@ $("undo").addEventListener("click", () => {
   renderScenarioState();
   update(true);
 });
+// ---------- light / dark ----------
+
+function currentTheme(): "light" | "dark" {
+  const set = document.documentElement.dataset.theme;
+  if (set === "light" || set === "dark") return set;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function renderThemeButton() {
+  const dark = currentTheme() === "dark";
+  const b = $("theme");
+  b.textContent = dark ? "Light mode" : "Dark mode";
+}
+$("theme").addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch {}
+  renderThemeButton();
+});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderThemeButton);
+renderThemeButton();
 update(true);
 setupFeedback();

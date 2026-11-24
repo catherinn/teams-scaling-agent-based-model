@@ -1,0 +1,728 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T22:01:50+00:00",
+  "title": "Design System: Team Scaling",
+  "extensions": {
+    "colorMeta": {
+      "isotype-blue": {
+        "role": "primary",
+        "displayName": "Isotype Blue",
+        "canonical": "#1f3b73",
+        "tonalRamp": [
+          "#15284d",
+          "#274278",
+          "#435b8a",
+          "#697ca1",
+          "#8c9ab7",
+          "#aeb8cc",
+          "#d1d7e2",
+          "#f1f2f6"
+        ],
+        "mode": "light",
+        "cssVar": "--blue / --band"
+      },
+      "blue-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e6ebf5",
+        "tonalRamp": [
+          "#252628",
+          "#3e4043",
+          "#57595d",
+          "#787b80",
+          "#9699a0",
+          "#b4b8c0",
+          "#d2d7e0",
+          "#eff2f9"
+        ],
+        "mode": "light",
+        "cssVar": "--blue-soft"
+      },
+      "signal-red": {
+        "role": "secondary",
+        "displayName": "Signal Red",
+        "canonical": "#d63a26",
+        "tonalRamp": [
+          "#5b1910",
+          "#98291b",
+          "#d53a26",
+          "#de6151",
+          "#e68579",
+          "#edaaa1",
+          "#f5cec9",
+          "#fcf0ee"
+        ],
+        "mode": "light",
+        "cssVar": "--red / --figure-out"
+      },
+      "signal-red-ink": {
+        "role": "secondary",
+        "displayName": "Deep Red Ink",
+        "canonical": "#b42d1b",
+        "tonalRamp": [
+          "#5f180e",
+          "#9e2818",
+          "#bb4030",
+          "#c96759",
+          "#d58a80",
+          "#e2ada6",
+          "#eed0cc",
+          "#faf0ef"
+        ],
+        "mode": "light",
+        "cssVar": "--red-ink"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ],
+        "mode": "light",
+        "cssVar": "--bg / --surface"
+      },
+      "sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Grey",
+        "canonical": "#f3f4f6",
+        "tonalRamp": [
+          "#262627",
+          "#404040",
+          "#59595a",
+          "#7a7a7b",
+          "#98999a",
+          "#b7b8b9",
+          "#d5d6d8",
+          "#f1f2f4"
+        ],
+        "mode": "light",
+        "cssVar": "--sunk"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1b1d21",
+        "tonalRamp": [
+          "#24262a",
+          "#3e4043",
+          "#58595c",
+          "#797a7d",
+          "#98999b",
+          "#b7b8b9",
+          "#d6d6d7",
+          "#f2f2f2"
+        ],
+        "mode": "light",
+        "cssVar": "--ink / --tip-bg"
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#3c4048",
+        "tonalRamp": [
+          "#24262b",
+          "#3c4048",
+          "#565960",
+          "#787b80",
+          "#97999d",
+          "#b6b8bb",
+          "#d5d6d8",
+          "#f2f2f3"
+        ],
+        "mode": "light",
+        "cssVar": "--ink-2"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5d626c",
+        "tonalRamp": [
+          "#24262a",
+          "#3d4047",
+          "#555a63",
+          "#767b83",
+          "#9699a0",
+          "#b5b8bc",
+          "#d5d6d9",
+          "#f2f2f3"
+        ],
+        "mode": "light",
+        "cssVar": "--muted"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e2e4e8",
+        "tonalRamp": [
+          "#262627",
+          "#3f4041",
+          "#59595b",
+          "#797a7d",
+          "#98999c",
+          "#b6b8bb",
+          "#d4d6da",
+          "#f1f2f4"
+        ],
+        "mode": "light",
+        "cssVar": "--line"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#c7cbd2",
+        "tonalRamp": [
+          "#262628",
+          "#3f4042",
+          "#58595c",
+          "#787b7f",
+          "#96999f",
+          "#b4b8be",
+          "#d3d6dc",
+          "#f1f2f4"
+        ],
+        "mode": "light",
+        "cssVar": "--line-strong"
+      },
+      "band-muted": {
+        "role": "neutral",
+        "displayName": "Band Muted",
+        "canonical": "#c9d4ea",
+        "tonalRamp": [
+          "#24262a",
+          "#3d4047",
+          "#555a63",
+          "#747b88",
+          "#929aa9",
+          "#afb8cb",
+          "#cdd7eb",
+          "#eff2f9"
+        ],
+        "mode": "light",
+        "cssVar": "--band-muted"
+      },
+      "stage-storming": {
+        "role": "tertiary",
+        "displayName": "Storming Tint",
+        "canonical": "#e3e9f5",
+        "tonalRamp": [
+          "#252628",
+          "#3e4043",
+          "#57595e",
+          "#777b81",
+          "#9599a1",
+          "#b3b8c1",
+          "#d1d7e2",
+          "#eff2f9"
+        ],
+        "mode": "light",
+        "cssVar": "--storming"
+      },
+      "stage-norming": {
+        "role": "tertiary",
+        "displayName": "Norming Blue",
+        "canonical": "#a9bce2",
+        "tonalRamp": [
+          "#23272e",
+          "#3a404d",
+          "#515a6c",
+          "#6f7b94",
+          "#8a9ab9",
+          "#a6b9de",
+          "#ccd7ee",
+          "#eff2fa"
+        ],
+        "mode": "light",
+        "cssVar": "--norming"
+      },
+      "espresso-bg": {
+        "role": "neutral",
+        "displayName": "Espresso",
+        "canonical": "#1c1714",
+        "tonalRamp": [
+          "#2a2523",
+          "#433f3d",
+          "#5c5956",
+          "#7d7a78",
+          "#9b9997",
+          "#b9b7b6",
+          "#d7d6d6",
+          "#f2f2f2"
+        ],
+        "mode": "dark",
+        "cssVar": "--bg (dark)"
+      },
+      "espresso-surface": {
+        "role": "neutral",
+        "displayName": "Espresso Panel",
+        "canonical": "#2e2620",
+        "tonalRamp": [
+          "#2d251f",
+          "#463f39",
+          "#5e5854",
+          "#7f7a76",
+          "#9c9896",
+          "#bab7b5",
+          "#d7d6d5",
+          "#f3f2f2"
+        ],
+        "mode": "dark",
+        "cssVar": "--surface (dark)"
+      },
+      "espresso-sunk": {
+        "role": "neutral",
+        "displayName": "Espresso Sunk",
+        "canonical": "#3a3029",
+        "tonalRamp": [
+          "#2d2520",
+          "#483e38",
+          "#605852",
+          "#807975",
+          "#9d9895",
+          "#bbb7b5",
+          "#d8d6d4",
+          "#f3f2f2"
+        ],
+        "mode": "dark",
+        "cssVar": "--sunk (dark)"
+      },
+      "espresso-ink": {
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "#efe9e2",
+        "tonalRamp": [
+          "#272625",
+          "#41403e",
+          "#5b5956",
+          "#7d7a76",
+          "#9c9894",
+          "#bcb7b1",
+          "#dbd5cf",
+          "#f5f2ee"
+        ],
+        "mode": "dark",
+        "cssVar": "--ink (dark)"
+      },
+      "espresso-ink-2": {
+        "role": "neutral",
+        "displayName": "Espresso Ink 2",
+        "canonical": "#d6cdc3",
+        "tonalRamp": [
+          "#282624",
+          "#423f3c",
+          "#5d5954",
+          "#7f7a74",
+          "#9f9891",
+          "#bfb7ae",
+          "#ddd5cd",
+          "#f4f2ef"
+        ],
+        "mode": "dark",
+        "cssVar": "--ink-2 (dark)"
+      },
+      "espresso-muted": {
+        "role": "neutral",
+        "displayName": "Espresso Muted",
+        "canonical": "#b3a89d",
+        "tonalRamp": [
+          "#282623",
+          "#433f3b",
+          "#5e5853",
+          "#817971",
+          "#a2988e",
+          "#c0b6ad",
+          "#dbd5d0",
+          "#f4f2f0"
+        ],
+        "mode": "dark",
+        "cssVar": "--muted (dark)"
+      },
+      "espresso-line": {
+        "role": "neutral",
+        "displayName": "Espresso Line",
+        "canonical": "#43382f",
+        "tonalRamp": [
+          "#2c251f",
+          "#493e35",
+          "#615850",
+          "#817973",
+          "#9e9893",
+          "#bbb7b4",
+          "#d8d6d4",
+          "#f3f2f2"
+        ],
+        "mode": "dark",
+        "cssVar": "--line (dark)"
+      },
+      "espresso-line-strong": {
+        "role": "neutral",
+        "displayName": "Espresso Line Strong",
+        "canonical": "#5e4f43",
+        "tonalRamp": [
+          "#2c2520",
+          "#4a3e35",
+          "#65574c",
+          "#84796f",
+          "#a09891",
+          "#bdb7b2",
+          "#d9d6d3",
+          "#f3f2f1"
+        ],
+        "mode": "dark",
+        "cssVar": "--line-strong (dark)"
+      },
+      "espresso-blue": {
+        "role": "primary",
+        "displayName": "Lifted Blue",
+        "canonical": "#8fb0f2",
+        "tonalRamp": [
+          "#1f2735",
+          "#344159",
+          "#495a7c",
+          "#657caa",
+          "#7e9bd5",
+          "#9dbaf4",
+          "#c7d7f8",
+          "#edf3fd"
+        ],
+        "mode": "dark",
+        "cssVar": "--blue / --performing (dark)"
+      },
+      "espresso-blue-ink": {
+        "role": "primary",
+        "displayName": "Pale Blue Ink",
+        "canonical": "#aec6f6",
+        "tonalRamp": [
+          "#222730",
+          "#384050",
+          "#4f5a70",
+          "#6c7b99",
+          "#889ac0",
+          "#a3b9e6",
+          "#c7d7f9",
+          "#edf3fd"
+        ],
+        "mode": "dark",
+        "cssVar": "--blue-ink (dark)"
+      },
+      "espresso-blue-soft": {
+        "role": "primary",
+        "displayName": "Espresso Blue Wash",
+        "canonical": "#2b3246",
+        "tonalRamp": [
+          "#212636",
+          "#394052",
+          "#545969",
+          "#767a87",
+          "#9699a3",
+          "#b5b8bf",
+          "#d5d6da",
+          "#f2f2f3"
+        ],
+        "mode": "dark",
+        "cssVar": "--blue-soft (dark)"
+      },
+      "espresso-red": {
+        "role": "secondary",
+        "displayName": "Lifted Red",
+        "canonical": "#ff7a5f",
+        "tonalRamp": [
+          "#421f18",
+          "#6e3429",
+          "#994939",
+          "#d2654e",
+          "#ff8066",
+          "#ffa694",
+          "#ffccc2",
+          "#ffefec"
+        ],
+        "mode": "dark",
+        "cssVar": "--red (dark)"
+      },
+      "espresso-red-ink": {
+        "role": "secondary",
+        "displayName": "Pale Red Ink",
+        "canonical": "#ff9a83",
+        "tonalRamp": [
+          "#38221d",
+          "#5e3830",
+          "#834f43",
+          "#b46c5c",
+          "#e08873",
+          "#ffa692",
+          "#ffccc1",
+          "#ffefec"
+        ],
+        "mode": "dark",
+        "cssVar": "--red-ink (dark)"
+      },
+      "espresso-stage-storming": {
+        "role": "tertiary",
+        "displayName": "Espresso Storming",
+        "canonical": "#3a4566",
+        "tonalRamp": [
+          "#202639",
+          "#36405e",
+          "#4f5977",
+          "#737a92",
+          "#9399ab",
+          "#b3b8c4",
+          "#d4d6dd",
+          "#f1f2f5"
+        ],
+        "mode": "dark",
+        "cssVar": "--storming (dark)"
+      },
+      "espresso-stage-norming": {
+        "role": "tertiary",
+        "displayName": "Espresso Norming",
+        "canonical": "#556fae",
+        "tonalRamp": [
+          "#1e273c",
+          "#314065",
+          "#455a8d",
+          "#647bb5",
+          "#879ac6",
+          "#abb8d7",
+          "#cfd6e8",
+          "#f0f2f8"
+        ],
+        "mode": "dark",
+        "cssVar": "--norming (dark)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The Team Scaling title in the header band only; 32px under 860px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads (How it works, Research)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one quotable headline sentence above the figure rows; header tagline at 21px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel heads and explanation point heads."
+      },
+      "figure-total": {
+        "displayName": "Figure Total",
+        "purpose": "Number at the end of each figure row, in the row's hue; 26px on phones."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations and notes, capped at 62-75ch."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Control hints, figure key, tooltips, captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked row names, scenario group labels, fieldset legends."
+      }
+    },
+    "themes": {
+      "light": {
+        "selector": ":root",
+        "ground": "#ffffff",
+        "surface": "#ffffff"
+      },
+      "espresso": {
+        "selector": ":root[data-theme=\"dark\"], and @media (prefers-color-scheme: dark) :root:not([data-theme=\"light\"])",
+        "ground": "#1c1714",
+        "surface": "#2e2620",
+        "note": "Header band stays #1f3b73 with white text; toggle persists choice in localStorage 'theme'."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-ring-thumb",
+        "value": "0 0 0 3px var(--surface), 0 0 0 5px var(--blue)",
+        "purpose": "Keyboard focus ring on range-slider thumbs. State only, not elevation."
+      },
+      {
+        "name": "changed-halo",
+        "value": "0 0 0 6px var(--blue-soft)",
+        "purpose": "Fading halo (1.8s) on a control whose value was changed by a scenario. State only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Bottom-sheet slide (0.32s) and the changed-control halo (1.8s)."
+      },
+      {
+        "name": "state-colour",
+        "value": "0.15s ease-out",
+        "purpose": "Button background, border and colour transitions."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations 0s",
+        "purpose": "prefers-reduced-motion removes transitions; changed controls show a static wash."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "860px",
+        "purpose": "Below: results first, controls in a bottom sheet, smaller figures and type."
+      },
+      {
+        "name": "coarse-pointer",
+        "value": "(pointer: coarse)",
+        "purpose": "Taller range inputs (44px) and larger thumbs."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action (Copy link to this scenario). Flat blue fill, small corners.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Copy link to this scenario</button>",
+      "css": ".ds-btn-primary { font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); font-size: 15px; font-weight: 600; border: 1px solid var(--blue, #1f3b73); background: var(--blue, #1f3b73); color: #fff; border-radius: 4px; padding: 9px 16px; min-height: 40px; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:focus-visible { outline: 2px solid var(--blue, #1f3b73); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action (Reset, Done).",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Reset</button>",
+      "css": ".ds-btn-ghost { font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); font-size: 15px; font-weight: 600; background: transparent; color: var(--blue-ink, #1f3b73); border: 1px solid var(--line-strong, #c7cbd2); border-radius: 4px; padding: 9px 16px; min-height: 40px; cursor: pointer; transition: background-color .15s ease-out; } .ds-btn-ghost:hover { background: var(--sunk, #f3f4f6); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--blue, #1f3b73); outline-offset: 2px; }"
+    },
+    {
+      "name": "Scenario Chips",
+      "kind": "chip",
+      "refersTo": "scenario-chip",
+      "description": "Scenario picker row: uppercase group label, outlined chips, selected chip filled blue.",
+      "html": "<div class=\"ds-presets\"><span class=\"ds-group\">Scaling up</span><button class=\"ds-chip\" aria-pressed=\"true\">Steady growth</button><button class=\"ds-chip\" aria-pressed=\"false\">Hypergrowth</button></div>",
+      "css": ".ds-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); } .ds-group { width: 100px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #5d626c); } .ds-chip { font: inherit; font-size: 15px; font-weight: 600; background: var(--surface, #fff); color: var(--ink, #1b1d21); border: 1px solid var(--line-strong, #c7cbd2); border-radius: 4px; padding: 8px 15px; min-height: 40px; cursor: pointer; } .ds-chip:hover { background: var(--sunk, #f3f4f6); } .ds-chip[aria-pressed=\"true\"] { background: var(--blue, #1f3b73); border-color: var(--blue, #1f3b73); color: #fff; } .ds-chip:focus-visible { outline: 2px solid var(--blue, #1f3b73); outline-offset: 2px; }"
+    },
+    {
+      "name": "Header Band",
+      "kind": "nav",
+      "refersTo": "header-band",
+      "description": "Solid Isotype-blue masthead in both modes, with theme toggle and GitHub link.",
+      "html": "<header class=\"ds-band\"><div class=\"ds-bar\"><h1>Team Scaling</h1><button class=\"ds-band-btn\" type=\"button\">Dark mode</button></div><p class=\"ds-tag\">Scaling up or scaling down, every change costs your team output. See how much.</p></header>",
+      "css": ".ds-band { background: #1f3b73; color: #fff; padding: 28px 24px 26px; font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); } .ds-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .ds-band h1 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; } .ds-tag { margin: 8px 0 0; font-size: 21px; font-weight: 500; line-height: 1.35; max-width: 46ch; } .ds-band-btn { font: inherit; font-size: 14.5px; font-weight: 600; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; padding: 6px 14px; min-height: 38px; cursor: pointer; } .ds-band-btn:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.6); } .ds-band-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Figure Rows",
+      "kind": "custom",
+      "refersTo": "figure-rows",
+      "description": "Signature: headcount and real output counted in Isotype figures; empty dashed figures are output paid for but not delivered.",
+      "html": "<div class=\"ds-figs\"><div class=\"ds-row ds-head\"><span class=\"ds-lbl\">Headcount</span><span class=\"ds-set\"><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg></span><span class=\"ds-tot\"><b>50</b><span>people</span></span></div><div class=\"ds-row ds-out\"><span class=\"ds-lbl\">Real output</span><span class=\"ds-set\"><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"currentColor\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"2.6 1.8\"><circle cx=\"9\" cy=\"5\" r=\"3.8\"/><path d=\"M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z\"/></g><clipPath id=\"dsc\"><rect width=\"9\" height=\"34\"/></clipPath><g fill=\"currentColor\" clip-path=\"url(#dsc)\"><circle cx=\"9\" cy=\"5\" r=\"4.5\"/><path d=\"M2 12h14v12h-3v10H5V24H2z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"2.6 1.8\"><circle cx=\"9\" cy=\"5\" r=\"3.8\"/><path d=\"M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z\"/></g></svg><svg viewBox=\"0 0 18 34\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"2.6 1.8\"><circle cx=\"9\" cy=\"5\" r=\"3.8\"/><path d=\"M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z\"/></g></svg></span><span class=\"ds-tot\"><b>25</b><span>people's worth</span></span></div></div>",
+      "css": ".ds-figs { border-top: 2px solid var(--ink, #1b1d21); border-bottom: 1px solid var(--line, #e2e4e8); padding: 12px 0 10px; font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); } .ds-row { display: grid; grid-template-columns: 132px 1fr auto; align-items: center; gap: 6px 16px; padding: 6px 0; } .ds-row + .ds-row { border-top: 1px solid var(--line, #e2e4e8); } .ds-lbl { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; } .ds-set { display: flex; flex-wrap: wrap; gap: 3px 4px; } .ds-set svg { width: 24px; height: 45px; display: block; } .ds-head .ds-lbl, .ds-head .ds-tot b { color: var(--blue-ink, #1f3b73); } .ds-head svg { color: var(--blue, #1f3b73); } .ds-out .ds-lbl, .ds-out .ds-tot b { color: var(--red-ink, #b42d1b); } .ds-out svg { color: var(--red, #d63a26); } .ds-tot { text-align: right; line-height: 1.1; } .ds-tot b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: proportional-nums lining-nums; } .ds-tot span { font-size: 13.5px; color: var(--muted, #5d626c); }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat bordered container for the chart and team view; lighter surface in Espresso.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-ph\"><h2>Output over time</h2><span class=\"ds-legend\"><i class=\"ds-sw ds-sw-h\"></i>Headcount <i class=\"ds-sw ds-sw-r\"></i>Real output</span></div><p>Chart goes here.</p></div>",
+      "css": ".ds-panel { background: var(--surface, #fff); border: 1px solid var(--line, #e2e4e8); border-radius: 4px; padding: 16px 20px; color: var(--ink, #1b1d21); font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); } .ds-ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 10px; } .ds-ph h2 { margin: 0; font-size: 17px; font-weight: 800; } .ds-legend { font-size: 14px; color: var(--muted, #5d626c); } .ds-sw { display: inline-block; width: 14px; margin: 0 6px 0 10px; vertical-align: 3px; } .ds-sw-h { height: 3px; background: var(--blue, #1f3b73); } .ds-sw-r { height: 4px; background: var(--red, #d63a26); } .ds-panel p { margin: 0; font-size: 16px; color: var(--ink-2, #3c4048); }"
+    },
+    {
+      "name": "Team Stages",
+      "kind": "custom",
+      "refersTo": "team-performing",
+      "description": "Team boxes: stage shown as blue fill level plus border style, never extra hues.",
+      "html": "<div class=\"ds-teams\"><div class=\"ds-team ds-forming\" title=\"Forming\"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"ds-team ds-storming\" title=\"Storming\"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"ds-team ds-norming\" title=\"Norming\"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"ds-team ds-performing\" title=\"Performing\"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>",
+      "css": ".ds-teams { display: flex; flex-wrap: wrap; gap: 6px; } .ds-team { display: grid; grid-template-columns: repeat(4, 7px); gap: 2px 3px; padding: 6px; border-radius: 3px; border: 1.5px solid transparent; } .ds-team i { width: 7px; height: 13px; background: var(--ink, #1b1d21); opacity: .8; -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 34'%3E%3Ccircle cx='9' cy='5' r='4.5'/%3E%3Cpath d='M2 12h14v12h-3v10H5V24H2z'/%3E%3C/svg%3E\") center / contain no-repeat; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 34'%3E%3Ccircle cx='9' cy='5' r='4.5'/%3E%3Cpath d='M2 12h14v12h-3v10H5V24H2z'/%3E%3C/svg%3E\") center / contain no-repeat; } .ds-forming { background: transparent; border-color: var(--muted, #5d626c); border-style: dashed; } .ds-storming { background: var(--storming, #e3e9f5); border-color: var(--blue, #1f3b73); border-style: dotted; } .ds-norming { background: var(--norming, #a9bce2); border-color: var(--blue, #1f3b73); } .ds-performing { background: var(--performing, #1f3b73); } .ds-performing i { background: var(--performing-ink, #fff); opacity: 1; }"
+    },
+    {
+      "name": "Range Control",
+      "kind": "input",
+      "refersTo": "input-number",
+      "description": "Labelled slider with bold blue value readout; flat track, ringed thumb.",
+      "html": "<label class=\"ds-ctl\"><span class=\"ds-r\"><span>Team size today</span><output>40</output></span><input type=\"range\" min=\"0\" max=\"100\" value=\"40\" style=\"--fill:40%\"><small>People in the organisation now.</small></label>",
+      "css": ".ds-ctl { display: block; font-size: 15px; color: var(--ink, #1b1d21); font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); } .ds-r { display: flex; justify-content: space-between; align-items: baseline; } .ds-ctl output { font-weight: 700; color: var(--blue-ink, #1f3b73); font-variant-numeric: tabular-nums; } .ds-ctl small { display: block; color: var(--muted, #5d626c); font-size: 13.5px; line-height: 1.4; } .ds-ctl input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; cursor: pointer; } .ds-ctl input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--blue, #1f3b73), var(--blue, #1f3b73)) 0 / var(--fill) 100% no-repeat, var(--line, #e2e4e8); } .ds-ctl input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line, #e2e4e8); } .ds-ctl input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--blue, #1f3b73); } .ds-ctl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--surface, #fff); border: 2.5px solid var(--blue, #1f3b73); } .ds-ctl input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--surface, #fff); border: 2.5px solid var(--blue, #1f3b73); } .ds-ctl input[type=range]:focus-visible { outline: none; } .ds-ctl input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--surface, #fff), 0 0 0 5px var(--blue, #1f3b73); }"
+    },
+    {
+      "name": "Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Inverted ink block for chart readouts and info popovers; no shadow.",
+      "html": "<div class=\"ds-tip\">Month 12<br>Headcount 50<br>Real output 31</div>",
+      "css": ".ds-tip { display: inline-block; background: var(--tip-bg, #1b1d21); color: var(--tip-ink, #fff); font-size: 13.5px; line-height: 1.45; padding: 8px 10px; border-radius: 4px; width: 176px; font-variant-numeric: tabular-nums; font-family: var(--font, \"Schibsted Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Count People as People",
+    "overview": "Team Scaling is drawn in the Isotype tradition of Otto Neurath and Gerd Arntz: pictorial statistics where one standing figure stands for a fixed number of people, and quantity is read by counting, not by estimating bar lengths. The figure is the unit everywhere: in the result rows, in the team view (each person a tiny masked figure), in the legend key and in the explanation vignettes. Colour is semantic and sparse. Isotype blue is people and headcount; signal red is real output and the output that goes missing. Everything else is ink on a flat ground.\n\nThe surface is flat and printed-feeling. A solid blue header band carries the title, flat fills and 1px rules carry the rest, corners are small (4px) and there are no shadows or gradients used for depth. One typeface, Schibsted Grotesk, does every job: heavy proportional numerals for totals, uppercase tracked labels for row names and fieldset legends, plain sentences for the quotable headline. Schibsted was chosen as strong and clear and is deliberately not Geist.\n\nThere are two modes. Light is a white ground with near-black ink. Dark, called **Espresso**, is a very dark warm brown ground (#1c1714) with a lighter brown panel surface so panels stay visible; blue and red are lifted to lighter tints to keep their roles legible. The header band stays Isotype blue in both modes. The system rejects the KPI-card dashboard and the warm editorial cream-and-serif look.",
+    "keyCharacteristics": [
+      "The pictogram figure is the unit of quantity; partial figures are clipped solids, missing output is a dashed empty outline.",
+      "Two semantic hues only: blue = people/headcount, red = real output and its loss.",
+      "One typeface (Schibsted Grotesk), heavy numerals, uppercase tracked labels.",
+      "Flat fills, 1px rules, 2px ink rules to open major blocks; no shadows, no decorative gradients.",
+      "Solid Isotype-blue header band in both light and Espresso modes."
+    ],
+    "rules": [
+      {
+        "name": "The Two Hues Rule",
+        "body": "Blue means people and headcount; red means real output and its loss. Nothing else gets a hue. A new chart series, state or badge is expressed in ink, grey, fill level or line style, never a third colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fill-State Rule",
+        "body": "Team stages are blue fill states (empty, tint, mid, solid) each with a distinct border style (dashed, dotted, solid, none). Never add hues for stages; the border style keeps stage readable without colour vision.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Band Rule",
+        "body": "The header band is Isotype blue (`isotype-blue`) with white text in both modes. Espresso changes the page, not the masthead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Visible Panel Rule",
+        "body": "In Espresso, panels sit on `espresso-surface`, one step lighter than `espresso-bg`, so they read as panels without shadows.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Schibsted Grotesk only, at every size and role. Do not introduce Geist, a serif, or a mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heavy Numeral Rule",
+        "body": "Result numbers are 800 weight with proportional lining figures; control readouts and axes use tabular numerals so they do not jitter while sliding.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "Surfaces are flat fills separated by rules. If something needs to stand out, invert it or rule it off; do not lift it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** count with figures: one figure equals a stated number of people, partial values are clipped solids, missing output is a dashed empty outline.",
+      "**Do** keep blue for people and headcount and red for real output and its loss, in both modes.",
+      "**Do** express team stages as blue fill levels with distinct border styles (dashed, dotted, solid, none).",
+      "**Do** keep the header band Isotype blue (#1f3b73) with white text in light and Espresso modes.",
+      "**Do** keep Espresso panels on the lighter `espresso-surface` so they stay visible against `espresso-bg`.",
+      "**Do** use Schibsted Grotesk for everything, with 800-weight proportional numerals for results and uppercase 0.08em-tracked labels.",
+      "**Do** separate with 1px rules and open major blocks with a 2px ink rule."
+    ],
+    "donts": [
+      "**Don't** introduce a third hue for a series, state or stage.",
+      "**Don't** use Geist, a serif, or any second typeface.",
+      "**Don't** add elevation shadows or decorative gradients; hatching and the slider fill are the only patterned fills.",
+      "**Don't** build KPI-card dashboards or the warm editorial cream-and-serif look.",
+      "**Don't** make the Espresso ground pure black or cool grey; it is warm brown (#1c1714)."
+    ]
+  }
+}

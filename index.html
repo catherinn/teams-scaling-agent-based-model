@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Team Scaling: what growing or cutting really does to team output</title>
     <meta name="description" content="Scaling up or scaling down, every change costs your team output. Simulate what hiring sprees and layoffs really do." />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23b4472b'/><path d='M3 12 L7 7 L10 9 L13 4' stroke='white' stroke-width='2' fill='none'/></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%231f3b73'/><circle cx='8' cy='4.2' r='2.2' fill='white'/><path d='M4.6 7.4h6.8v4.2H9.9V15H6.1v-3.4H4.6z' fill='white'/></svg>" />
+    <meta name="color-scheme" content="light dark" />
+    <script>try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}</script>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
@@ -13,22 +15,24 @@
       <div class="wrap">
         <div class="titlebar">
           <h1>Team Scaling</h1>
-          <a class="gh" href="https://github.com/catherinn/teams-scaling-agent-based-model" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.290 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Model details on GitHub</span></a>
+          <div class="tools"><button id="theme" class="theme" type="button">Dark mode</button><a class="gh" href="https://github.com/catherinn/teams-scaling-agent-based-model" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.290 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Model details on GitHub</span></a></div>
         </div>
         <p class="tagline">Scaling up or scaling down, every change costs your team output. See how much.</p>
         <p class="disclaimer">A tool to start a conversation, not a forecast. Every number can be adjusted under <a href="#controls" id="open-advanced">Advanced assumptions</a>.</p>
-        <div class="intro">
-          <div>
-            <h2><svg class="dir" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14 L10 6 L16 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scaling up</h2>
-            <p>New people need months to ramp up, and every joiner sets their team back. Teams split as they grow, and coordination eats more time. Hire too fast and output per person collapses.</p>
-          </div>
-          <div>
-            <h2><svg class="dir" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6 L10 14 L16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scaling down</h2>
-            <p>Layoffs and high turnover remove more output than headcount. Knowledge leaves with people, teams are merged, the atmosphere suffers and more people quit.</p>
-          </div>
-        </div>
       </div>
     </header>
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <h2><svg class="dir" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14 L10 6 L16 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scaling up</h2>
+          <p>New people need months to ramp up, and every joiner sets their team back. Teams split as they grow, and coordination eats more time. Hire too fast and output per person collapses.</p>
+        </div>
+        <div>
+          <h2><svg class="dir" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6 L10 14 L16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scaling down</h2>
+          <p>Layoffs and high turnover remove more output than headcount. Knowledge leaves with people, teams are merged, the atmosphere suffers and more people quit.</p>
+        </div>
+      </div>
+    </div>
 
     <main class="wrap">
       <section class="presets" aria-labelledby="presets-title">
@@ -47,11 +51,11 @@
         <section class="results">
           <p id="scenario-note" class="scenario-note" hidden></p>
           <div id="headline" class="headline" aria-live="polite"></div>
-          <div id="cards" class="cards"></div>
+          <div id="figures" class="figures"></div>
 
           <div class="panel">
             <div class="panel-head">
-              <h2>Output over time <span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="pop-chart" aria-label="About this chart">i</button><span class="info-pop" id="pop-chart" role="note">We simulate your organisation <span id="nruns"></span> times, because hiring and leaving involve chance. The line is the typical result, the shaded area the likely range (8 out of 10 runs). Output is counted in people working as productively as your team does today.</span></span></h2>
+              <h2>Output over time <span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="pop-chart" aria-label="About this chart"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="4.7" r="1.05" fill="currentColor"/></svg></button><span class="info-pop" id="pop-chart" role="note">We simulate your organisation <span id="nruns"></span> times, because hiring and leaving involve chance. The line is the typical result, the shaded area the likely range (8 out of 10 runs). Output is counted in people working as productively as your team does today.</span></span></h2>
               <div class="legend">
                 <span><i class="sw sw-head"></i>Headcount (what leaders expect)</span>
                 <span><i class="sw sw-real"></i>Real output</span>
@@ -71,7 +75,7 @@
 
           <div class="panel" id="team-panel">
             <div class="panel-head">
-              <h2>Teams in month <span id="team-month"></span> <span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="pop-teams" aria-label="About the team view">i</button><span class="info-pop" id="pop-teams" role="note">Each box is a team, each dot a person, from one typical run. The colour shows how well the team works together: it improves over time and drops when people join or leave, or when teams are split or merged. Drag the slider to go back in time.</span></span></h2>
+              <h2>Teams in month <span id="team-month"></span> <span class="info-wrap"><button type="button" class="info" aria-expanded="false" aria-controls="pop-teams" aria-label="About the team view"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="4.7" r="1.05" fill="currentColor"/></svg></button><span class="info-pop" id="pop-teams" role="note">Each box is a team, each dot a person, from one typical run. The colour shows how well the team works together: it improves over time and drops when people join or leave, or when teams are split or merged. Drag the slider to go back in time.</span></span></h2>
               <div class="legend">
                 <span><i class="sw st-forming"></i>Forming</span>
                 <span><i class="sw st-storming"></i>Storming</span>
@@ -106,22 +110,22 @@
         <h2>How it works</h2>
         <div class="grid">
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 5 3 7 8 7z"/><path d="M12 14c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 42 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><defs><clipPath id="vg1"><rect width="9" height="34"/></clipPath></defs><g transform="translate(24 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(24 0)" class="vf"><g clip-path="url(#vg1)"><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g></g></svg></div>
             <h3>New people need time</h3>
             <p>Nobody is fully productive on day one. Experienced hires need about half a year, juniors up to two years.</p>
           </div>
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14 14.5c.6-.3 1.3-.5 2-.5 3.3 0 6 2.7 6 6"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 58 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(20 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(40 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g></svg></div>
             <h3>Teams need time together</h3>
             <p>A new team needs most of a year to really click. Every arrival or departure sets it back a little.</p>
           </div>
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 15l4-5 4 3 4-6"/><path d="M15 7h3v3"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 98 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(20 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(40 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(60 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(80 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g></svg></div>
             <h3>Bigger isn't automatically better</h3>
             <p>More people means more alignment. Past about a dozen people, a team gets slower, not faster.</p>
           </div>
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M10 12h11"/><path d="M18 9l3 3-3 3"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 62 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(20 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(44 0)" class="ve red"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g></svg></div>
             <h3>Every exit has a hidden price</h3>
             <p>Know-how leaves with people, seats stay empty for months, and many departures drag down the mood of everyone who stays.</p>
           </div>
@@ -137,25 +141,25 @@
         <p class="sub">Built on decades of research into how teams work.</p>
         <div class="grid">
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 58 34" aria-hidden="true"><g transform="translate(0 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(20 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(40 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g></svg></div>
             <h3>Teams take time to gel</h3>
             <p>New teams move through predictable stages before they perform. Teams that have worked together deliver measurably better results.</p>
             <p class="cite">Tuckman (1965); Huckman, Staats &amp; Upton (2009)</p>
           </div>
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M19 8v6"/><path d="M16 11h6"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 78 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(20 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(40 0)" class="ve red"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(60 0)" class="ve red"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g></svg></div>
             <h3>Headcount isn't capacity</h3>
             <p>Every new person adds communication lines and onboarding. Past a point, adding people slows a team down.</p>
             <p class="cite">Brooks (1975); Ricardo (1817)</p>
           </div>
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 58 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(20 0)" class="ve red"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(40 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g></svg></div>
             <h3>Turnover drains performance</h3>
             <p>When people leave, quality and productivity drop, well beyond the empty seat.</p>
             <p class="cite">Ton &amp; Huckman (2008); Hausknecht &amp; Trevor (2011)</p>
           </div>
           <div class="point">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11h6"/></svg></div>
+            <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 58 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(20 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(40 0)" class="ve red"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g></svg></div>
             <h3>Layoffs hit those who stay</h3>
             <p>Survivors lose motivation and commitment, and more of them leave in the months that follow.</p>
             <p class="cite">Brockner (1988)</p>
