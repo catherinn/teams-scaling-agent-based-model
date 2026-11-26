@@ -118,6 +118,8 @@ function sanitize() {
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const inputs = new Map<Key, { input: HTMLInputElement; row: HTMLElement; out?: HTMLOutputElement; num?: HTMLInputElement; warn: HTMLElement; c?: Control }>();
 let activeScenario: number | null = null;
+/** Set once the visitor moves any control; until then a no-change setup shows an invitation instead of results. */
+let touched = false;
 
 function setFill(input: HTMLInputElement) {
   const min = Number(input.min), max = Number(input.max);
@@ -151,6 +153,7 @@ function buildControls() {
         const input = row.querySelector("input")!;
         input.addEventListener("change", () => {
           (params as any)[c.key] = input.checked;
+          touched = true;
           warnings.delete(c.key);
           leaveScenario();
           update();
@@ -168,9 +171,18 @@ function buildControls() {
           (params as any)[c.key] = v;
           if (out) out.textContent = (c.format ?? String)(v);
           setFill(input);
+          touched = true;
           warnings.delete(c.key);
           if (c.key === "minTeamSize") warnings.delete("splitAt");
           leaveScenario();
+          // A layoff needs both a month and a size: fill in the missing half so the slider has an effect.
+          const before = { ...params };
+          if (c.key === "layoffPercent" && v > 0 && params.layoffMonth === 0) params.layoffMonth = Math.min(12, params.months);
+          if (c.key === "layoffMonth" && v > 0 && params.layoffPercent === 0) params.layoffPercent = 20;
+          if (before.layoffMonth !== params.layoffMonth || before.layoffPercent !== params.layoffPercent) {
+            syncControls();
+            flashChanged(before);
+          }
           update();
         };
         input.addEventListener("input", () => {
@@ -213,8 +225,16 @@ function syncControls() {
   }
 }
 
+/** Notes for settings that cannot have an effect with the current numbers. */
+function hint(k: Key): string {
+  const nobodyJoins = params.hiresPerYear === 0 && (params.attritionPerYear === 0 || !params.backfill);
+  if (k === "seniorShare" && nobodyJoins) return "No effect yet: nobody is hired. Add new hires or replaced leavers.";
+  if (k === "stopHiringAtLayoff" && !(params.layoffMonth > 0 && params.layoffPercent > 0)) return "No effect yet: there is no layoff.";
+  return "";
+}
+
 function renderWarnings() {
-  for (const [k, { warn }] of inputs) warn.textContent = warnings.get(k) ?? "";
+  for (const [k, { warn }] of inputs) warn.textContent = warnings.get(k) ?? hint(k);
 }
 
 /** Briefly highlight the controls a scenario changed, so the visitor sees what it did. */
@@ -294,9 +314,15 @@ function render(base?: Summary) {
     const savedYears = i.layoff.savedPersonMonths / 12;
     sub.push(`From the layoff on, you save about ${fmt(savedYears, 1)} years of salaries but lose ${fmt(lostYears, 1)} years of full-speed work.`);
   }
-  // Nothing changes: invite the visitor instead of showing a result they did not ask for.
-  const nothingChanges =
+  // Nothing changes: before the visitor touches anything, invite them; afterwards, explain the flat result.
+  const flat =
     params.established && params.hiresPerYear === 0 && params.attritionPerYear === 0 && !(params.layoffMonth > 0 && params.layoffPercent > 0);
+  const nothingChanges = flat && !touched;
+  if (flat) {
+    lead = `Nothing changes yet: your <b>${fmt(params.startHeadcount)} people</b> keep delivering <em>100%</em> for ${params.months} months.`;
+    sub.length = 0;
+    sub.push(`Add new hires, staff turnover or a layoff ${sheetQuery.matches ? "under Adjust the numbers" : "on the left"} to see what the change costs.`);
+  }
   $("headline").innerHTML = `<p>${lead}</p>${sub.length ? `<p>${sub.join(" ")}</p>` : ""}`;
   $("headline").hidden = nothingChanges;
   $("chart-empty").hidden = !nothingChanges;
@@ -476,6 +502,7 @@ $("reset").addEventListener("click", () => {
   undoState = { params: { ...params }, scenario: activeScenario };
   Object.assign(params, DEFAULTS);
   activeScenario = null;
+  touched = false;
   warnings.clear();
   renderScenarioState();
   update(true);
