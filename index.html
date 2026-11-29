@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Team Scaling: what growing or cutting really does to team output</title>
-    <meta name="description" content="Scaling up or scaling down, every change costs your team output. Simulate what hiring sprees and layoffs really do." />
+    <title>Team Scaling: see what hiring or a layoff really does to your team's output</title>
+    <meta name="description" content="Headcount is not output. Test a hiring plan or a layoff on your own team and get one sentence and one chart for your next leadership meeting." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%231f3b73'/><circle cx='8' cy='4.2' r='2.2' fill='white'/><path d='M4.6 7.4h6.8v4.2H9.9V15H6.1v-3.4H4.6z' fill='white'/></svg>" />
     <meta name="color-scheme" content="light dark" />
     <script>try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch {}</script>
@@ -17,21 +17,21 @@
           <h1>Team Scaling</h1>
           <div class="tools"><button id="theme" class="theme" type="button">Dark mode</button><a class="gh" href="https://github.com/catherinn/teams-scaling-agent-based-model" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.290 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Model details on GitHub</span></a></div>
         </div>
-        <p class="tagline">Scaling up or scaling down, every change costs your team output. See how much.</p>
-        <p class="disclaimer">A tool to start a conversation, not a forecast. Every number can be adjusted under <a href="#controls" id="open-advanced">Advanced assumptions</a>.</p>
+        <p class="tagline">Headcount is not output. See what a hiring plan or a layoff really does to your team's work, month by month.</p>
+        <p class="disclaimer">Enter your team size, pick a scenario, and take the result to your next leadership meeting.</p>
       </div>
     </header>
     <div class="wrap">
       <div class="intro">
         <div class="intro-card up">
           <svg class="vignette big" viewBox="0 0 106 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(22 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><defs><clipPath id="iu1"><rect width="9" height="34"/></clipPath></defs><g transform="translate(44 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(44 0)" class="vf"><g clip-path="url(#iu1)"><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g></g><g transform="translate(66 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(88 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g></svg>
-          <h2>Scaling up</h2>
-          <p>New people need months to ramp up, and every joiner sets their team back. Teams split as they grow, and coordination eats more time. Hire too fast and output per person collapses.</p>
+          <h2>Hiring: people arrive before their output does</h2>
+          <p>New people need months to get up to speed, and their team slows down while they settle in. Teams split as they grow, and more time goes into coordination. Hire too fast and output per person drops.</p>
         </div>
         <div class="intro-card down">
           <svg class="vignette big" viewBox="0 0 106 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(22 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(44 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(66 0)" class="ve red"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(88 0)" class="ve red"><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g></svg>
-          <h2>Scaling down</h2>
-          <p>Layoffs and high turnover remove more output than headcount. Knowledge leaves with people, teams are merged, the atmosphere suffers and more people quit.</p>
+          <h2>Layoffs: output leaves faster than people</h2>
+          <p>When people leave, their know-how leaves with them. Merged teams have to find their rhythm again, the mood drops, and more people quit in the months after.</p>
         </div>
       </div>
     </div>
@@ -70,7 +70,7 @@
               <div id="chart" class="chart"></div>
               <p id="chart-summary" class="sr-only" aria-live="polite"></p>
               <div id="chart-empty" class="chart-empty" hidden>
-                <p><b>What happens when your team changes?</b><br>Pick a scenario above, or move a slider on the left.</p>
+                <p><b>What happens to your team's output?</b><br>Pick a scenario above, or change a number on the left.</p>
               </div>
             </div>
           </div>
@@ -101,7 +101,7 @@
           </div>
 
           <div class="actions">
-            <button id="share" type="button">Copy link to this scenario</button>
+            <button id="share" type="button">Copy link to share this result</button>
             <button id="reset" type="button" class="ghost">Reset</button>
             <button id="undo" type="button" class="link" hidden>Undo reset</button>
           </div>
@@ -110,6 +110,7 @@
 
       <section class="explain">
         <h2>How it works</h2>
+        <p class="lead">The model runs your plan many times, because hiring and leaving involve chance, and shows the typical result with its likely range. Use it to start the conversation rather than as a forecast. You can see and change every assumption under <a href="#controls" id="open-advanced">Advanced assumptions</a>.</p>
         <div class="grid">
           <div class="point">
             <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 42 34" aria-hidden="true"><g transform="translate(0 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><defs><clipPath id="vg1"><rect width="9" height="34"/></clipPath></defs><g transform="translate(24 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(24 0)" class="vf"><g clip-path="url(#vg1)"><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g></g></svg></div>
@@ -140,7 +141,7 @@
 
       <section class="research">
         <h2>The research behind it</h2>
-        <p class="sub">Built on decades of research into how teams work.</p>
+        <p class="sub">The model's rules draw on decades of research into how teams work.</p>
         <div class="grid">
           <div class="point">
             <div class="icon" aria-hidden="true"><svg class="vignette" viewBox="0 0 58 34" aria-hidden="true"><g transform="translate(0 0)" class="ve "><circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/></g><g transform="translate(20 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g><g transform="translate(40 0)" class="vf "><circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/></g></svg></div>

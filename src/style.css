@@ -303,6 +303,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(
 /* ---------- explanation sections ---------- */
 .explain, .research { border-top: 2px solid var(--ink); padding: 32px 0 24px; }
 .explain h2, .research h2, .feedback h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; }
+.explain .lead { margin: 0 0 6px; color: var(--ink-2); font-size: 16px; max-width: 75ch; }
 .research .sub { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
 .explain .grid, .research .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 32px; margin-top: 14px; }
 .point { display: flex; flex-direction: column; }

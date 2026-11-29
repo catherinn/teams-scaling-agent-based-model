@@ -519,7 +519,7 @@ $("share").addEventListener("click", async () => {
   } catch {
     b.textContent = "Copy the address bar";
   }
-  setTimeout(() => (b.textContent = "Copy link to this scenario"), 1600);
+  setTimeout(() => (b.textContent = "Copy link to share this result"), 1600);
 });
 let undoState: { params: Params; scenario: number | null } | null = null;
 let undoTimer = 0;
