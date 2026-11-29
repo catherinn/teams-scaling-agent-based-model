@@ -392,7 +392,7 @@ function figureUnit(v: number) {
   return Math.ceil(v / 20);
 }
 
-function figureRows(head: number, out: number, eff: number) {
+function figureRows(head: number, out: number, eff: number, when = `in month ${params.months}`) {
   const unit = figureUnit(Math.max(head, out));
   const n = head / unit;
   const headFigs: string[] = [];
@@ -405,7 +405,7 @@ function figureRows(head: number, out: number, eff: number) {
   return `
 <div class="fig-row head" role="img" aria-label="Headcount: ${fmt(head)} people">
   <span class="label">Headcount</span><span class="figs">${headFigs.join("")}</span>
-  <span class="total"><b>${fmt(head)}</b><span>people in month ${params.months}</span></span>
+  <span class="total"><b>${fmt(head)}</b><span>people ${when}</span></span>
 </div>
 <div class="fig-row out" role="img" aria-label="Real output: what ${fmt(out, 1)} people at today's pace would deliver, ${fmt(eff * 100)}% of headcount">
   <span class="label">Real output</span><span class="figs">${outFigs.join("")}</span>
@@ -544,6 +544,18 @@ $("undo").addEventListener("click", () => {
   renderScenarioState();
   update(true);
 });
+// ---------- hero proof: a live example next to the headline ----------
+
+function renderHeroProof() {
+  const p: Params = { ...DEFAULTS, startHeadcount: 20, hiresPerYear: 20, attritionPerYear: 0, months: 12, runs: 60 };
+  const s = runMany(p);
+  const i = insights(p, s);
+  $("hero-proof").innerHTML = `
+<p class="proof-lead"><b>Example:</b> a team of 20 hires 20 people this year.</p>
+${figureRows(i.finalHeadcount, i.finalOutput, i.efficiency, "after 12 months")}
+<p class="proof-foot">After a year the team has doubled, but the 20 new hires add the work of about ${fmt(Math.max(0, i.finalOutput - 20), 0)} people so far. Typical result of ${p.runs} simulated runs of the model below.</p>`;
+}
+
 // ---------- light / dark ----------
 
 function currentTheme(): "light" | "dark" {
@@ -564,5 +576,6 @@ $("theme").addEventListener("click", () => {
 });
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderThemeButton);
 renderThemeButton();
+renderHeroProof();
 update(true);
 setupFeedback();

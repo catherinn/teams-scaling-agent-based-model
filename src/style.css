@@ -109,12 +109,21 @@ h3 { font-size: 16px; margin: 0 0 4px; }
 header { padding: 22px 0 8px; }
 .titlebar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .brand { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-.statement { margin: 36px 0 18px; font-size: clamp(44px, 7.4vw, 92px); line-height: 0.98; font-weight: 800; letter-spacing: -0.04em; max-width: 16ch; text-wrap: balance; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-top: 36px; }
+.statement { margin: 0 0 18px; font-size: clamp(44px, 6vw, 82px); line-height: 0.98; font-weight: 800; letter-spacing: -0.04em; max-width: 16ch; text-wrap: balance; }
 .statement .nowrap { white-space: nowrap; }
 .statement .s-blue { color: var(--blue-ink); }
 .statement .s-red { color: var(--red-ink); }
 .hero-figs { display: inline-block; margin: 0 0.12em 0 0.18em; vertical-align: -0.04em; color: var(--blue); }
 .hero-figs .vignette { height: 0.62em; width: auto; display: block; }
+.hero-proof { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px 14px; }
+.proof-lead { margin: 0 0 8px; font-size: 16px; }
+.proof-foot { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.hero-proof .fig-row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+.hero-proof .fig-row .label { grid-column: 1 / -1; }
+.hero-proof .fig-row svg { width: 15px; height: 28px; }
+.hero-proof .fig-row .total b { font-size: 24px; }
+.hero-proof .fig-key { font-size: 12.5px; }
 .tagline { margin: 0; font-size: 21px; line-height: 1.4; font-weight: 500; max-width: 48ch; text-wrap: balance; }
 .disclaimer { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -344,7 +353,8 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(
 @media (max-width: 860px) {
   .wrap { padding: 0 16px; }
   header { padding: 16px 0 4px; }
-  .statement { margin: 28px 0 14px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 20px; margin-top: 26px; }
+  .statement { margin: 0 0 14px; }
   .tagline { font-size: 18px; }
   .presets { margin: 20px 0 18px; }
   .preset-group { gap: 6px; }
