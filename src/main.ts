@@ -248,6 +248,30 @@ function flashChanged(before: Params) {
   }
 }
 
+// Tiny figure pictures on the scenario buttons: solid = working, half = ramping up, dashed = empty seat, red = gone.
+const MF = '<circle cx="9" cy="5" r="4.5"/><path d="M2 12h14v12h-3v10H5V24H2z"/>';
+const MO = '<circle cx="9" cy="5" r="3.8"/><path d="M2.7 12.7h12.6v10.6h-3v10H5.7v-10h-3z"/>';
+let miniId = 0;
+function mini(pattern: string) {
+  const parts = [...pattern].map((ch, i) => {
+    const x = i * 21;
+    if (ch === "s") return `<g transform="translate(${x} 0)" class="vf">${MF}</g>`;
+    if (ch === "h") { const id = `mh${miniId++}`; return `<clipPath id="${id}"><rect width="9" height="34"/></clipPath><g transform="translate(${x} 0)" class="ve">${MO}</g><g transform="translate(${x} 0)" class="vf"><g clip-path="url(#${id})">${MF}</g></g>`; }
+    if (ch === "j") return `<g transform="translate(${x + 3} 9) scale(0.72)" class="vf">${MF}</g>`;
+    if (ch === "r") return `<g transform="translate(${x} 0)" class="ve red">${MO}</g>`;
+    return `<g transform="translate(${x} 0)" class="ve">${MO}</g>`;
+  });
+  return `<svg class="vignette mini" viewBox="0 0 ${pattern.length * 21 - 3} 34" aria-hidden="true">${parts.join("")}</svg>`;
+}
+const MINI: Record<string, string> = {
+  "Steady growth": "sssh",
+  "Hypergrowth": "shhee",
+  "Grow with juniors only": "ssjj",
+  "Hire fast, then cut": "shhr",
+  "20% layoff": "ssssr",
+  "Hiring freeze": "sssr",
+};
+
 const presetButtons: HTMLButtonElement[] = [];
 
 function buildPresets() {
@@ -258,12 +282,13 @@ function buildPresets() {
     row.className = "preset-group";
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", label);
+    row.classList.add(g);
     row.innerHTML = `<span class="group-label" aria-hidden="true">${label}</span>`;
     SCENARIOS.forEach((sc, idx) => {
       if (sc.group !== g) return;
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = sc.name;
+      b.innerHTML = `${MINI[sc.name] ? mini(MINI[sc.name]) : ""}<span>${sc.name}</span>`;
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => {
         const before = { ...params };
