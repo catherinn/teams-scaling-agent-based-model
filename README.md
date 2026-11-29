@@ -1,6 +1,6 @@
 # Team Scaling
 
-**Scaling up or scaling down, every change costs your team output.** A simulator that shows what hiring sprees, layoffs and reorgs really do to what a product organisation delivers.
+**Scaling up or scaling down, every change costs your team output.** A simulator that shows what hiring sprees, layoffs and reorgs really do to what a team or organisation delivers.
 
 Leaders often plan as if 50 people produce 50 people's worth of work. In reality, new hires need months to ramp up, teams need time to gel, every joiner or leaver sets a team back, and big organisations spend more and more time coordinating. This tool makes that gap visible, for HR, founders, engineering leaders, or anyone who has to argue that "just hire more" or "just cut 20%" is not free.
 

@@ -59,7 +59,7 @@ const GROUPS: { title: string; advanced?: boolean; controls: (Control | { key: "
       { key: "disruption", label: "Team setback per joiner or leaver", min: 0, max: 0.25, step: 0.01, format: (v) => `${Math.round(v * 100)}%`, help: "How far a team falls back towards forming when someone joins or leaves." },
       { key: "reorgPenalty", label: "Team setback per split or merge", min: 0, max: 0.4, step: 0.01, format: (v) => `${Math.round(v * 100)}%`, help: "How far a team falls back when it is split or merged with another." },
       { key: "monthsToPerform", label: "Months for a new team to perform", min: 2, max: 24, step: 1, help: "Time for an undisturbed new team to reach full output." },
-      { key: "seniorRampMonths", label: "Senior ramp-up (months)", min: 1, max: 12, step: 1, help: "Months until an experienced hire knows the product and the people." },
+      { key: "seniorRampMonths", label: "Senior ramp-up (months)", min: 1, max: 12, step: 1, help: "Months until an experienced hire knows the work and the people." },
       { key: "juniorRampMonths", label: "Junior ramp-up (months)", min: 1, max: 18, step: 1, help: "Months until a junior hire is onboarded." },
       { key: "juniorToSeniorMonths", label: "Junior to full speed (months)", min: 6, max: 48, step: 1, help: "Months until a junior is as productive as a senior." },
       { key: "knowledgeLoss", label: "Knowledge lost per leaver", min: 0, max: 1, step: 0.05, format: (v) => `${Math.round(v * 100)}%`, help: "Share of a leaver's capability their teammates must rebuild." },
